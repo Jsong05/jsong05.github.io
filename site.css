@@ -7,7 +7,7 @@ a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;p
 .defs{position:absolute}
 .icon{height:1.1em;width:1.1em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.16em}
 header{position:sticky;top:0;z-index:4;background:#ffffffed;backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #0000000d}
-nav,.navlinks,.pill,.link,.connect>div,.gallery,.tilebar,.actions,.circle,footer>div{display:flex;align-items:center}
+nav,.navlinks,.pill,.link,.connect>div,.gallery,.actions,.circle,footer>div{display:flex;align-items:center}
 nav{height:76px;gap:48px;font-size:15px;font-weight:500;letter-spacing:-.025em}
 .navlinks{gap:38px;margin-left:auto}
 .logo{display:grid;place-items:center}.logo svg{width:42px}
@@ -38,6 +38,7 @@ h1{font-size:clamp(68px,7.3vw,108px);letter-spacing:-.069em}
 .board h2{font-size:clamp(60px,6.1vw,91px);margin:13px 0 16px}
 .desc{color:#535356;font-size:clamp(19px,1.55vw,24px);letter-spacing:-.03em;line-height:1.36}
 .actions{gap:22px;margin-top:32px}
+.actions .link{min-height:44px;white-space:nowrap}
 .link{gap:5px}
 .circle{height:42px;width:42px;background:#ffffffce}
 .circle:hover{background:#fff}
@@ -49,14 +50,12 @@ h1{font-size:clamp(68px,7.3vw,108px);letter-spacing:-.069em}
 .tile{container-type:inline-size}
 .tile h2{font-size:clamp(26px,9.9cqi,49px);margin:10px 0;text-wrap:balance}
 .tile .desc{font-size:clamp(17px,1.38vw,21px);text-wrap:pretty}
-.tilebar{justify-content:space-between;margin-top:auto;gap:10px}
-.tilebar .circle{height:44px;width:44px}
-.tilebar .icon{width:21px;height:21px}
-.tilebar .pill .icon{width:14px}
+.tile .actions{margin-top:auto}
+.tile .pill .icon{width:14px}
 .laser{background:radial-gradient(ellipse at 54% 70%,#162445 0%,#0b1020 53%,#090b12 80%);color:white}
 .laser .label,.laser .desc{color:#c4cada}
 #beam{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.laser .circle{background:#ffffff24;color:white}.laser .circle:hover{background:#ffffff40}
+.laser .link:hover{color:#9acbff}
 #viewer{position:relative;flex:1;min-height:0;display:grid;place-items:center;cursor:grab;touch-action:pan-y}
 #viewer:active{cursor:grabbing}
 #viewer{overflow:hidden;border-radius:14px;margin:10px 0 2px}
@@ -152,20 +151,28 @@ h2,.board h2{letter-spacing:-.045em}
 .boardart img{mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
 #viewer{margin-bottom:7px}
 #viewer canvas{touch-action:pan-y}
-#cut{display:flex;gap:8px;align-items:center;font-size:14px;letter-spacing:-.015em;padding:10px 4px}
+#cut{display:flex;gap:7px;align-items:center;font-size:13px;letter-spacing:-.015em;padding:10px 0;color:var(--ink)}
 #cut:before{content:"";height:17px;width:29px;border-radius:40px;background:radial-gradient(circle at 8.5px,#fff 5.7px,transparent 6.5px),#a8a8ac}
 #cut[aria-pressed=true]:before{background:radial-gradient(circle at 20.5px,#fff 5.7px,transparent 6.5px),#168657}
 .hint{position:absolute;bottom:0;right:0;font-size:12px}
-.robot .tilebar{justify-content:flex-start;gap:20px}.robot .circle{margin-left:auto}
+@container (max-width:330px){
+ .climb{gap:9px}
+ #cut{gap:5px;font-size:12px}
+ .tile .actions{gap:14px}
+ .tile .actions .pill{padding:0 13px;font-size:14px}
+}
+@container (max-width:270px){
+ .tile .actions{gap:10px}
+ .tile .actions .pill{padding:0 8px;font-size:13px;gap:5px}
+}
 #viewer:focus-visible{outline-offset:-4px}
 .secondary{margin-top:32px;border-top:1px solid var(--line);padding-top:16px}
 .secondary summary{padding:10px 0;font-size:17px;justify-content:space-between}
 .secondary p{margin:6px 0;font-size:16px}
 .secondary summary:after{grid-column:2}
-@media(max-width:980px) and (min-width:761px){.boardart img{height:76%}.robot .tilebar{gap:10px}.tilebar .pill{font-size:14px;padding:0 13px}.tile{padding:24px}.hint{display:none}}
+@media(max-width:980px) and (min-width:761px){.boardart img{height:76%}.tile{padding:24px}.hint{display:none}}
 @media(max-width:760px){.board{min-height:0}.intro{padding:40px 0 30px}.boardart{mask-image:none}.boardart img{height:98%}h1{font-size:clamp(48px,14vw,66px)}.secondary summary{display:flex}.intro p{max-width:520px}}
-@media(max-width:450px){.robot .tilebar{gap:10px}.tilebar .pill{font-size:13px;padding:0 13px}.tilebar .circle{width:37px;height:37px}.tile{padding:21px}.hint{bottom:-4px;display:block;font-size:11px;right:50%;transform:translateX(50%)}.boardart{height:60vw}}
-@media(max-width:365px){#cut:before{display:none}.tilebar .pill{padding:0 10px}.tilebar .circle{width:32px;height:32px}}
+@media(max-width:450px){.tile{padding:21px}.hint{bottom:-4px;display:block;font-size:11px;right:50%;transform:translateX(50%)}.boardart{height:60vw}}
 [hidden]{display:none!important}
 #page video{aspect-ratio:16/9}
 #page video[src*="folding"]{aspect-ratio:25/16}
@@ -197,13 +204,13 @@ h2,.board h2{letter-spacing:-.045em}
 #bench-toggle:hover{background:#171718de}
 #bench-toggle .icon{width:19px;height:19px}
 @media(max-width:1080px) and (min-width:761px){
- .board{grid-template-columns:39% 61%;min-height:350px}
+ .board{grid-template-columns:max(39%,285px) minmax(0,1fr);min-height:350px}
  .boardcopy{padding:28px 0 28px 30px}.board-demo{padding-right:12px}
  .board .desc{font-size:18px}
  .boardcopy .actions,.arm-copy .actions{gap:14px}
  .boardcopy .pill,.arm .pill{padding:0 14px}
  #fold-toggle{min-width:129px}
- .arm{grid-template-columns:42% 58%}.arm-copy{padding:28px 15px 28px 30px}
+ .arm{grid-template-columns:max(42%,295px) minmax(0,1fr)}.arm-copy{padding:28px 15px 28px 30px}
  .arm h2{font-size:clamp(33px,4vw,43px)}
  .arm-copy .desc{font-size:17px}.arm-copy .actions{margin-top:20px}
 }

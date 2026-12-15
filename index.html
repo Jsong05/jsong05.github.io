@@ -11,7 +11,7 @@
 <meta property="og:image:alt" content="CAD model of the eFold electric longboard">
 <title>Jimmy Song — Mechanical Engineering</title>
 <meta name="description" content="Quan-Chen (Jimmy) Song, mechanical engineering at the University of Illinois Urbana-Champaign. Selected work in mechanisms, robotics, assistive technology and laser manufacturing.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2034%22%20width%3D%2249%22%20height%3D%2233%22%20fill%3D%22%23171718%22%3E%3Cpath%20d%3D%22M11%202h19l-8%2020c-2.7%206.9-6.7%2010-14%2010H0l2.7-7H9c3.5%200%205.1-1.4%206.2-4.2L20%209H8.3Z%22%2F%3E%3Cpath%20d%3D%22M54%202H40c-6%200-10%202.7-11.8%207.5-1.7%204.7.3%207.2%204.6%209.4l5.7%202.9c2.2%201.1.9%203.2-1.6%203.2H24.6l-2.8%207H37c6.4%200%2010.1-2.5%2012-7.8%201.6-4.4-.7-7.3-5.1-9.5l-5.8-2.8C36.2%2011%2037.2%209%2040%209h11.3Z%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2034%22%20width%3D%2249%22%20height%3D%2233%22%20fill%3D%22%23171718%22%3E%3Cpath%20d%3D%22M11%202h19l-8%2020c-2.7%206.9-6.7%2010-14%2010H0l2.7-7H9c3.5%200%205.1-1.4%206.2-4.2L20%209H8.3Z%22%2F%3E%3Cpath%20d%3D%22M54%202H40c-6%200-10%202.7-11.8%207.5-1.7%204.7.3%207.2%204.6%209.4l5.7%202.9c2.2%201.1.9%203.2-1.6%203.2H24.6l-2.8%207H37c6.4%200%2010.1-2.5%2012-7.8%201.6-4.4-.7-7.3-5.1-9.5l-5.8-2.8C36.2%2011%2037.2%209%2040%209h11.3Z%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="site.css?v=c3b18a8f">
 </head>
 <body id="top">
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
@@ -25,7 +25,7 @@
 <header><nav class="wrap" aria-label="Main">
 <a class="logo" href="#top" aria-label="Jimmy Song home"><svg viewBox="0 0 54 34" width="49" height="33" fill="currentColor"><path d="M11 2h19l-8 20c-2.7 6.9-6.7 10-14 10H0l2.7-7H9c3.5 0 5.1-1.4 6.2-4.2L20 9H8.3Z"/><path d="M54 2H40c-6 0-10 2.7-11.8 7.5-1.7 4.7.3 7.2 4.6 9.4l5.7 2.9c2.2 1.1.9 3.2-1.6 3.2H24.6l-2.8 7H37c6.4 0 10.1-2.5 12-7.8 1.6-4.4-.7-7.3-5.1-9.5l-5.8-2.8C36.2 11 37.2 9 40 9h11.3Z"/></svg></a>
 <div class="navlinks"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></div>
-<a class="pill black" href="Quan-Chen_Song_Resume.pdf?v=20261215" download="Quan-Chen_Song_Resume.pdf">Résumé <svg class="icon"><use href="#download"/></svg></a>
+<a class="pill black" href="Quan-Chen_Song_Resume.pdf?v=e5bdf0dd" download="Quan-Chen_Song_Resume.pdf">Résumé <svg class="icon"><use href="#download"/></svg></a>
 </nav></header>
 <main class="wrap">
 <section class="intro">
@@ -36,7 +36,10 @@
 <span id="projects" class="anchor" aria-hidden="true"></span>
 <article class="board" id="efold">
 <div class="boardcopy"><p class="label">Product design</p><h2>eFold</h2><p class="desc">A foldable electric longboard.<br>25% lighter after redesign.</p>
-<div class="actions"><button class="pill black" id="fold-toggle" aria-controls="hinge"><svg class="icon"><use href="#play"/></svg><span>Fold board</span></button><button class="link" data-open="fold">Case study <svg class="icon"><use href="#up"/></svg></button></div>
+<div class="actions">
+<button class="pill black" id="fold-toggle" aria-controls="hinge"><svg class="icon"><use href="#play"/></svg><span>Fold board</span></button>
+<button class="link" data-open="fold" aria-label="Explore more about eFold" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
+</div>
 </div>
 <div class="board-demo">
 <div class="boardart" title="Drag left or right to fold and unfold">
@@ -48,19 +51,31 @@
 <div class="pair">
 <article class="tile robot" id="terratrek"><p class="label">TerraTrek · 10× simulation</p><h2>Rough-Terrain Seeder</h2><p class="desc">One motor powers the climb and dispenses one seed per step.</p>
 <div id="viewer" tabindex="0" role="group" aria-label="TerraTrek stair climb in 3D. Drag or use the arrow keys to rotate."><span id="loading">Loading assembly…</span></div>
-<div class="climb" hidden><input type="range" id="climb-seek" min="0" step="any" value="0" aria-label="Scrub stair climb"><span id="stepcount">0 / 8 seeds</span></div>
-<div class="tilebar"><button id="drive" class="pill white" disabled>Start climb</button><button type="button" id="cut" aria-pressed="false" hidden>Cutaway</button><button class="circle white" aria-label="Read TerraTrek case study" data-open="trek"><svg class="icon"><use href="#plus"/></svg></button></div></article>
+<div class="climb" hidden>
+<input type="range" id="climb-seek" min="0" step="any" value="0" aria-label="Scrub stair climb"><span id="stepcount">0 / 8 seeds</span>
+<button type="button" id="cut" aria-pressed="false" hidden>Cutaway</button>
+</div>
+<div class="actions">
+<button id="drive" class="pill white" disabled>Start climb</button>
+<button class="link" data-open="trek" aria-label="Explore more about TerraTrek" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
+</div></article>
 <article class="tile laser" id="cnice"><span id="research" class="anchor" aria-hidden="true"></span><p class="label">UIUC C-NICE Lab · Foxconn</p><h2>AI for Micromachining</h2><p class="desc">I built a domain-specific RAG system to retrieve laser parameters from 2,912 experimental records.</p>
 <canvas aria-hidden="true" id="beam"></canvas>
-<div class="tilebar"><button class="pill white" data-open="lab"><svg class="icon"><use href="#play"/></svg>Concept demo</button><button class="circle white" aria-label="Read C-NICE case study" data-open="lab" data-details><svg class="icon"><use href="#plus"/></svg></button></div></article>
+<div class="actions">
+<button class="pill white" data-open="lab"><svg class="icon"><use href="#play"/></svg>Concept demo</button>
+<button class="link" data-open="lab" data-details aria-label="Explore more about C-NICE" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
+</div></article>
 </div>
 <article class="arm" id="second-chance">
 <div class="arm-copy"><p class="label">Second Chance Innovations</p>
 <h2>EMG-Controlled Orthosis</h2>
 <p class="desc">I tested a prototype that uses muscle signals to assist arm movement during post-stroke rehabilitation.</p>
-<div class="actions"><button class="pill black" data-open="rebo"><svg class="icon"><use href="#play"/></svg>Watch test</button><button class="link" data-open="rebo" data-details>Case study <svg class="icon"><use href="#up"/></svg></button></div>
+<div class="actions">
+<button class="pill black" data-open="rebo"><svg class="icon"><use href="#play"/></svg>Watch test</button>
+<button class="link" data-open="rebo" data-details aria-label="Explore more about the EMG-Controlled Orthosis" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
 </div>
-<div class="arm-film"><video id="bench" preload="none" poster="assets/rebo.jpg" src="assets/rebo.mp4" muted playsinline loop aria-label="Jimmy wearing EMG sensors during a bench test of the powered arm prototype"></video>
+</div>
+<div class="arm-film"><video id="bench" preload="none" poster="assets/rebo.jpg?v=8cb63dc3" src="assets/rebo.mp4?v=99987a81" muted playsinline loop aria-label="Jimmy wearing EMG sensors during a bench test of the powered arm prototype"></video>
 <button class="circle" id="bench-toggle" aria-controls="bench" aria-label="Play prototype video"><svg class="icon"><use href="#play"/></svg></button></div>
 </article>
 </section>
@@ -76,7 +91,7 @@
 <section id="about" class="about below"><img src="assets/portrait.jpg" width="960" height="640" loading="lazy" alt="Jimmy Song"><div><h2>About me</h2><p>I’m Quan-Chen Song, and I go by Jimmy. I’m a mechanical engineering junior at the University of Illinois Urbana-Champaign, with minors in Technology &amp; Management and Computer Science.</p>
 <p>I like the part of a project where a model becomes something you can test. For Baja SAE, I built an ergonomics jig to check whether drivers of different sizes could reach the controls. With ASME, I modeled the base of a working six-axis 3D printing arm.</p>
 <p class="facts">Grainger College of Engineering · May 2028 · GPA 3.81/4.00</p>
-<a class="link" href="Quan-Chen_Song_Resume.pdf?v=20261215" download="Quan-Chen_Song_Resume.pdf">Download résumé <svg class="icon"><use href="#download"/></svg></a>
+<a class="link" href="Quan-Chen_Song_Resume.pdf?v=e5bdf0dd" download="Quan-Chen_Song_Resume.pdf">Download résumé <svg class="icon"><use href="#download"/></svg></a>
 <div class="secondary" id="skills"><details><summary>Engineering tools</summary><p>SolidWorks, Fusion 360, Abaqus, GD&amp;T, tolerance analysis, FDM printing, CNC machining and metrology.</p><p>Python, MATLAB, NumPy, pandas, LlamaIndex and ChromaDB.</p></details>
 <details><summary>More student projects</summary><p>For an ASME wheelchair project, I designed more than 30 CAD prototypes and refined printed parts using client feedback. At SMIC’s 3D Printing Club, I led workshops on slicing, print settings and troubleshooting.</p></details>
 <details><summary>Earlier research</summary><p>As first author on a project with the Harvard Association for U.S. Cross-Cultural Relations, I led a six-person team through four field visits and interviews. We analyzed more than 300 samples and estimated the potential annual CO₂ savings of our proposal.</p></details></div></div></section>
@@ -104,8 +119,8 @@
 <h3>What the simulation showed</h3><p>In the R3 simulation, TerraTrek climbed eight steps, each 37 mm high and 80 mm deep. It reached the landing in 4 minutes and 6 seconds. The interactive model replays the climb at 10× speed.</p><p>In a separate test, the simulated robot advanced 39.1 mm up a 1:4 ramp in two cycles. That result depends on the model’s assumptions about friction and motor efficiency. The dispenser chapter shows how an M6 nut would travel through the drum.</p></div></template>
 <template id="rebo"><p class="label">Second Chance Innovations · Summer 2026</p><h2 id="project-title">From muscle signals to elbow motion.</h2>
 <p class="lead">Mechanical engineering intern · Prototyping and testing</p>
-<video controls playsinline muted preload="metadata" poster="assets/rebo.jpg" src="assets/rebo.mp4" aria-label="Bench test with muscle sensors, live signal display and close-up of the powered joint"></video>
-<div class="chapters"><button data-time="0">Bench test</button><button data-time="5">Sensor signals</button><button data-time="10.6">Powered joint</button></div>
+<video controls playsinline muted preload="metadata" poster="assets/rebo.jpg?v=8cb63dc3" src="assets/rebo.mp4?v=99987a81" aria-label="Live EMG signals, a close-up of the powered joint and a wide view of the bench test"></video>
+<div class="chapters"><button data-time="0">Sensor signals</button><button data-time="5.6">Powered joint</button><button data-time="11.6">Bench test</button></div>
 <div class="story"><h3>On the test bench</h3><p>In this test I’m wearing sensors on my arm while the prototype sits on the bench. Watch the orange joint as I bend and straighten my elbow. The display next to the arm shows the muscle signals we were measuring.</p>
 <h3>Designing around the elbow</h3><p>I designed and 3D-printed parts for a powered upper-limb orthosis. I tested how the parts fit, how easily they could be made and how much movement they allowed. I worked with the team to fit those parts around the motor and the electromyography (EMG) sensors.</p>
 <h3>Supporting movement after a stroke</h3><p>Second Chance Innovations is developing the Rebo to help people with limited muscle strength move their arms and hands at home. For people recovering from a stroke, the goal is to support everyday movements between rehabilitation sessions.</p>
