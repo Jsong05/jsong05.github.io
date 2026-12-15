@@ -132,3 +132,52 @@ h1{font-size:42px;line-height:1.1;margin:0 0 14px}
   .grid.two,.grid.three{grid-template-columns:1fr}
   .nav{gap:10px}
 }
+
+.hero{grid-template-columns:1.3fr 1fr;align-items:center;margin-top:48px;gap:42px}
+.intro{font-size:clamp(18px,2vw,22px);line-height:1.42;margin:12px 0}
+h1{letter-spacing:-.035em}
+h3,.section-head h2{margin-top:0;line-height:1.28}
+h3{margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.meta{font-size:14px;gap:18px}
+.meta a,.detail{color:#c9bdff;text-decoration:underline;text-underline-offset:4px}
+.btn span{margin-left:7px}
+.motion{margin:0;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:18px;overflow:hidden}
+.stage{position:relative;background:white}
+.stage img,.stage canvas,.feature img{width:100%;height:auto;display:block}
+.stage canvas{position:absolute;inset:0}
+[hidden]{display:none!important}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-size:14px}
+#toggle{border:1px solid #656c85;color:inherit;background:none;border-radius:9px;cursor:pointer;font:inherit;padding:6px 12px}
+#toggle:hover{background:#3b3359}
+.feature,.lab{margin-bottom:16px}
+.feature{display:grid;grid-template-columns:minmax(0, .75fr) 1.25fr;align-items:center;gap:32px;padding:20px 32px 20px 20px}
+.feature img{border-radius:10px}
+.feature h3,.lab h3{font-size:23px}
+.feature strong{color:var(--text)}
+.section{padding:40px 0}
+.row p{margin:6px 0}
+.links a{overflow-wrap:anywhere}
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr 1fr;gap:20px}
+  .feature{gap:20px;padding:16px}
+}
+@media(max-width:760px){
+  .topbar,.nav{justify-content:flex-start;flex-wrap:wrap}
+  .nav{gap:8px 14px}
+  .hero,.feature,.grid.three,.grid.two{grid-template-columns:1fr}
+  .hero{margin-top:28px}
+  .section{padding:26px 0}
+  .site-header{padding-bottom:16px}
+  .row{flex-direction:column-reverse;gap:8px}
+  .hero-cta{gap:8px}
+  .btn{padding:10px 12px}
+  .meta{gap:8px 16px}
+}
+@media(max-width:490px){
+  .nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:0 8px}
+  .nav a{padding:6px 0}
+  .kicker,h1,.sub{text-wrap:balance}
+  h1{font-size:clamp(24px,7.3vw,34px)}
+  .hero{margin-top:20px}
+}
