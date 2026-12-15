@@ -1,310 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Quan-Chen (Jimmy) Song — Mechanical Engineering</title>
-  <meta name="description" content="Portfolio of Quan-Chen (Jimmy) Song — Mechanical Engineering @ UIUC. CAD/FEA, manufacturing, product design, research." />
-  <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=20261215" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jimmysonghub.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jimmysonghub.com/">
+<meta property="og:title" content="Jimmy Song — Mechanical Engineering">
+<meta property="og:description" content="Mechanical engineering at UIUC. Explore my work in product design, robotics, laser micromachining and assistive technology.">
+<meta property="og:image" content="https://jimmysonghub.com/assets/hinge.jpg">
+<meta property="og:image:alt" content="CAD model of the eFold electric longboard">
+<title>Jimmy Song — Mechanical Engineering</title>
+<meta name="description" content="Quan-Chen (Jimmy) Song, mechanical engineering at the University of Illinois Urbana-Champaign. Selected work in mechanisms, robotics, assistive technology and laser manufacturing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2034%22%20width%3D%2249%22%20height%3D%2233%22%20fill%3D%22%23171718%22%3E%3Cpath%20d%3D%22M11%202h19l-8%2020c-2.7%206.9-6.7%2010-14%2010H0l2.7-7H9c3.5%200%205.1-1.4%206.2-4.2L20%209H8.3Z%22%2F%3E%3Cpath%20d%3D%22M54%202H40c-6%200-10%202.7-11.8%207.5-1.7%204.7.3%207.2%204.6%209.4l5.7%202.9c2.2%201.1.9%203.2-1.6%203.2H24.6l-2.8%207H37c6.4%200%2010.1-2.5%2012-7.8%201.6-4.4-.7-7.3-5.1-9.5l-5.8-2.8C36.2%2011%2037.2%209%2040%209h11.3Z%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="site.css">
 </head>
-
-<body>
-  <header class="site-header">
-    <div class="container">
-      <div class="topbar">
-        <a class="brand" href="#top">Jimmy Song</a>
-        <nav class="nav">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#research">Research</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-
-      <div class="hero" id="top">
-        <div class="hero-text">
-          <p class="kicker">Mechanical Engineering · University of Illinois Urbana-Champaign</p>
-          <h1>Quan-Chen (Jimmy) Song</h1>
-          <p class="intro">I design and test mechanical systems, from a folding electric skateboard to a powered arm orthosis.</p>
-          <p class="sub">B.S. Mechanical Engineering · May 2028 · GPA 3.81/4.00<br>Minors in Technology &amp; Management and Computer Science</p>
-          <div class="hero-cta">
-            <a class="btn primary" href="#projects">View projects</a>
-            <a class="btn" href="Quan-Chen_Song_Resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="meta">
-            <a href="mailto:jimmysong1600@gmail.com">jimmysong1600@gmail.com</a>
-            <a href="https://www.linkedin.com/in/jimmy-qc-song" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          </div>
-        </div>
-        <figure class="motion">
-          <div class="stage">
-            <img id="fold" src="assets/efold.gif" width="400" height="225" alt="CAD animation of the eFold skateboard deck sliding and folding at the center">
-            <canvas id="still" width="400" height="225" hidden aria-hidden="true"></canvas>
-          </div>
-          <figcaption><a href="#efold">eFold · Folding mechanism</a><button id="toggle" type="button" hidden>Pause</button></figcaption>
-        </figure>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head">
-          <h2>About</h2>
-          <p>I’m a junior at Illinois looking for a Summer 2027 mechanical engineering internship. I’ve worked on semiconductor equipment and assistive devices, and I now research laser micromachining at UIUC’s C-NICE Lab.</p>
-        </div>
-
-        <div class="grid two">
-          <div class="card">
-            <h3>Education</h3>
-            <p class="muted">
-              University of Illinois Urbana-Champaign — Grainger College of Engineering<br />
-              BS Mechanical Engineering (Expected May 2028) • GPA 3.81/4.00
-            </p>
-            <p class="muted">Minors: Technology &amp; Management and Computer Science</p>
-            <p class="muted">
-              Coursework: Solid Mechanics • Statics & Dynamics • Circuits & Electronics • Manufacturing • CAD • Thermodynamics
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>Current Focus</h3>
-            <ul class="bullets">
-              <li>Designing mechanisms and lightweight structures</li>
-              <li>Using finite element analysis to compare structural designs</li>
-              <li>Prototyping with 3D printing and machining</li>
-              <li>Communicating design intent through drawings and documentation</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section alt" id="projects">
-      <div class="container">
-        <div class="section-head">
-          <h2>Projects</h2>
-        </div>
-        <article id="efold" class="card feature">
-          <img src="assets/efold-team.png" alt="The eFold team presenting its electric skateboard at a venture showcase" width="863" height="691" loading="lazy">
-          <div>
-            <div class="tag">eFold · Mechanical Team Lead</div>
-            <h3>Foldable electric skateboard</h3>
-            <p>We wanted a board that was easier to carry between rides. I led a six-person mechanical team through a structural redesign using CAD and finite element analysis.</p>
-            <p class="muted">Our redesign reduced the weight of the complete board by <strong>25%</strong>. The team took second place among more than 50 ventures and received $500 in funding.</p>
-            <a class="detail" href="assets/efold.gif">View the folding animation ↗</a>
-          </div>
-        </article>
-        <div class="grid three">
-          <article class="card">
-            <div class="tag">Baja SAE</div>
-            <h3>Driver ergonomics jig</h3>
-            <p class="muted">I completed a jig in three months so our team could check driver fit and control access across at least five body profiles.</p>
-          </article>
-
-          <article class="card">
-            <div class="tag">ASME</div>
-            <h3>Custom wheelchair</h3>
-            <p class="muted">I modeled more than 30 prototypes in CAD and used Bambu Lab printers to iterate on parts in response to client feedback. This cut iteration time by about 20%.</p>
-          </article>
-          <article class="card">
-            <div class="tag">ASME · Novo Print</div>
-            <h3>Six-axis robotic 3D printer</h3>
-            <p class="muted">I modeled the base structure for a robotic arm designed for additive manufacturing. Our team built a working prototype.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <h2>Experience</h2>
-        </div>
-        <div class="stack">
-          <div class="card">
-            <div class="row">
-              <div>
-                <h3>Second Chance Innovations — Mechanical Engineering Intern</h3>
-                <p class="muted">June 2026 – Aug 2026</p>
-              </div>
-              <div class="pill">Internship</div>
-            </div>
-            <ul class="bullets">
-              <li>Designed and tested 3D-printed components for a powered upper-limb orthosis, refining fit, comfort and range of motion.</li>
-              <li>Worked with teammates to integrate mechanical hardware with muscle activity sensors and motorized assistance.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div class="row">
-              <div>
-                <h3>ACM Research — Mechanical Design Engineer Intern</h3>
-                <p class="muted">June 2025 – Aug 2025</p>
-              </div>
-              <div class="pill">Internship</div>
-            </div>
-            <ul class="bullets">
-              <li>Modeled and assembled precision subsystems from engineering drawings and analyzed tolerance stack-ups in SolidWorks.</li>
-              <li>Helped reduce subassembly rework time by 15% through quality inspections and drawing review.</li>
-              <li>Worked with manufacturing teams to identify inefficiencies in wafer-cleaning and electrochemical plating workflows.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="row">
-              <div>
-                <h3>eFold — Mechanical Team Lead</h3>
-                <p class="muted">Jan 2025 – Jan 2026</p>
-              </div>
-              <div class="pill">Startup</div>
-            </div>
-            <ul class="bullets">
-              <li>Led mechanical design at a startup developing a foldable electric skateboard.</li>
-              <li>Coordinated weekly design tasks and delivered a project milestone two weeks early.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section class="section alt" id="research">
-      <div class="container">
-        <div class="section-head">
-          <h2>Research & Publications</h2>
-        </div>
-        <article class="card lab">
-          <div class="tag">Jan 2026 – Present · Undergraduate Researcher</div>
-          <h3>UIUC C-NICE Lab — Femtosecond laser micromachining</h3>
-          <p>Under Professor Placid M. Ferreira, I’m building a retrieval-augmented generation system to help researchers compare laser settings across experiments. The project is a collaboration with Foxconn Interconnect Technology.</p>
-          <ul class="bullets">
-            <li>Organized 2,912 parameter and outcome records from 10 papers, preserving the experimental conditions and source for each result.</li>
-            <li>Built and evaluated an offline retrieval pipeline for matching machining parameters to published evidence. Presented the work to Foxconn engineers.</li>
-          </ul>
-        </article>
-
-        <div class="grid two">
-          <div class="card">
-            <h3>NTUST — Research Intern & Co-Author</h3>
-            <p class="muted">June 2023 – Apr 2025</p>
-            <ul class="bullets">
-              <li>Co-authored a <a class="detail" href="https://doi.org/10.1002/adrr.202500064">review of multi-material 3D printing for soft robotics ↗</a> in <em>Advanced Robotics Research</em>.</li>
-              <li>Used Simplify3D, nTopology, and Fusion 360</li>
-              <li>Compared 3D printing methods and performed tensile and compression tests on multi-material prints.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Harvard Association for U.S. Cross-Cultural Relations — First Author</h3>
-            <p class="muted">June 2023 – Oct 2023</p>
-            <ul class="bullets">
-              <li>Published in Young Scholars Academic Journal (&lt;15% acceptance rate)</li>
-              <li>Analyzed 300+ samples and proposed plan estimating annual CO₂ reduction</li>
-              <li>Led team of 6 across 4 on-site research trips and interviews</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-head">
-          <h2>Skills</h2>
-          <p>Tools and capabilities for design, analysis, and manufacturing.</p>
-        </div>
-
-        <div class="grid three">
-          <div class="card">
-            <h3>Design</h3>
-            <ul class="chips">
-              <li>SolidWorks</li>
-              <li>Fusion 360</li><li>GD&amp;T</li>
-              <li>Mechanical drawings</li>
-              <li>DFM</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Analysis</h3>
-            <ul class="chips">
-              <li>Abaqus</li>
-              <li>FEA</li><li>Python</li><li>MATLAB</li>
-              <li>Solid mechanics</li>
-              <li>Statics/Dynamics</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Build</h3>
-            <ul class="chips">
-              <li>CNC machining</li>
-              <li>3D printing</li>
-              <li>Prototyping</li>
-              <li>QC support</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section alt" id="contact">
-      <div class="container">
-        <div class="section-head">
-          <h2>Contact</h2>
-          <p>If you’re hiring for mechanical design / manufacturing / product roles, I’d love to connect.</p>
-        </div>
-
-        <div class="grid two">
-          <div class="card">
-            <h3>Reach me</h3>
-            <ul class="links">
-              <li>Email: <a href="mailto:jimmysong1600@gmail.com">jimmysong1600@gmail.com</a></li>
-              <li>Phone: <a href="tel:+14479027663">(447) 902-7663</a></li>
-              <li>LinkedIn: <a href="https://www.linkedin.com/in/jimmy-qc-song" target="_blank" rel="noreferrer">/in/jimmy-qc-song</a></li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Résumé</h3>
-            <p class="muted">Education, internships, research and selected projects in one page.</p>
-            <a class="btn primary" href="Quan-Chen_Song_Resume.pdf" download>Download résumé (PDF)</a>
-          </div>
-        </div>
-
-        <footer class="footer">
-          <p class="muted">© <span id="year"></span> Jimmy Song</p>
-        </footer>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const fold = document.getElementById("fold");
-    const still = document.getElementById("still");
-    const toggle = document.getElementById("toggle");
-    function pause(paused) {
-      if (paused) still.getContext("2d").drawImage(fold, 0, 0);
-      still.hidden = !paused;
-      fold.style.visibility = paused ? "hidden" : "visible";
-      toggle.textContent = paused ? "Play" : "Pause";
-      toggle.setAttribute("aria-label", toggle.textContent + " eFold animation");
-    }
-    function ready() {
-      toggle.hidden = false;
-      pause(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      toggle.onclick = () => pause(still.hidden);
-    }
-    if (fold.complete && fold.naturalWidth) ready();
-    else fold.addEventListener("load", ready, {once:true});
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+<body id="top">
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1.2 1.2 0 0 1 1.8-1L21 11a1.2 1.2 0 0 1 0 2L7.8 21A1.2 1.2 0 0 1 6 20Z"/></symbol>
+</defs></svg>
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="#top" aria-label="Jimmy Song home"><svg viewBox="0 0 54 34" width="49" height="33" fill="currentColor"><path d="M11 2h19l-8 20c-2.7 6.9-6.7 10-14 10H0l2.7-7H9c3.5 0 5.1-1.4 6.2-4.2L20 9H8.3Z"/><path d="M54 2H40c-6 0-10 2.7-11.8 7.5-1.7 4.7.3 7.2 4.6 9.4l5.7 2.9c2.2 1.1.9 3.2-1.6 3.2H24.6l-2.8 7H37c6.4 0 10.1-2.5 12-7.8 1.6-4.4-.7-7.3-5.1-9.5l-5.8-2.8C36.2 11 37.2 9 40 9h11.3Z"/></svg></a>
+<div class="navlinks"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></div>
+<a class="pill black" href="Quan-Chen_Song_Resume.pdf?v=20261215" download="Quan-Chen_Song_Resume.pdf">Résumé <svg class="icon"><use href="#download"/></svg></a>
+</nav></header>
+<main class="wrap">
+<section class="intro">
+<div><h1>Jimmy Song</h1><p>Mechanical engineering at UIUC. I design and test mechanisms, from folding longboards to walking robots.</p></div>
+<div class="connect"><span class="available">Available for Summer 2027</span><div><a href="mailto:jimmysong1600@gmail.com">Email <svg class="icon"><use href="#up"/></svg></a><a href="https://www.linkedin.com/in/jimmy-qc-song" target="_blank" rel="noopener">LinkedIn <svg class="icon"><use href="#up"/></svg></a></div></div>
+</section>
+<section id="work" aria-label="Selected work">
+<span id="projects" class="anchor" aria-hidden="true"></span>
+<article class="board" id="efold">
+<div class="boardcopy"><p class="label">Product design</p><h2>eFold</h2><p class="desc">A foldable electric longboard.<br>25% lighter after redesign.</p>
+<div class="actions"><button class="pill black" id="fold-toggle" aria-controls="hinge"><svg class="icon"><use href="#play"/></svg><span>Fold board</span></button><button class="link" data-open="fold">Case study <svg class="icon"><use href="#up"/></svg></button></div>
+</div>
+<div class="board-demo">
+<div class="boardart" title="Drag left or right to fold and unfold">
+<video src="assets/hinge.mp4" poster="assets/hinge.jpg" preload="auto" muted playsinline id="hinge" aria-label="eFold CAD animation from full length to folded"></video>
+</div>
+<div class="fold-controls"><button id="riding">Open</button><input type="range" id="fold-seek" min="0" max="1000" value="0" aria-label="Fold or unfold the board" aria-controls="hinge"><button id="carry">Folded</button></div>
+</div>
+</article>
+<div class="pair">
+<article class="tile robot" id="terratrek"><p class="label">TerraTrek · 10× simulation</p><h2>Rough-Terrain Seeder</h2><p class="desc">One motor powers the climb and dispenses one seed per step.</p>
+<div id="viewer" tabindex="0" role="group" aria-label="TerraTrek stair climb in 3D. Drag or use the arrow keys to rotate."><span id="loading">Loading assembly…</span></div>
+<div class="climb" hidden><input type="range" id="climb-seek" min="0" step="any" value="0" aria-label="Scrub stair climb"><span id="stepcount">0 / 8 seeds</span></div>
+<div class="tilebar"><button id="drive" class="pill white" disabled>Start climb</button><button type="button" id="cut" aria-pressed="false" hidden>Cutaway</button><button class="circle white" aria-label="Read TerraTrek case study" data-open="trek"><svg class="icon"><use href="#plus"/></svg></button></div></article>
+<article class="tile laser" id="cnice"><span id="research" class="anchor" aria-hidden="true"></span><p class="label">UIUC C-NICE Lab · Foxconn</p><h2>AI for Micromachining</h2><p class="desc">I built a domain-specific RAG system to retrieve laser parameters from 2,912 experimental records.</p>
+<canvas aria-hidden="true" id="beam"></canvas>
+<div class="tilebar"><button class="pill white" data-open="lab"><svg class="icon"><use href="#play"/></svg>Concept demo</button><button class="circle white" aria-label="Read C-NICE case study" data-open="lab" data-details><svg class="icon"><use href="#plus"/></svg></button></div></article>
+</div>
+<article class="arm" id="second-chance">
+<div class="arm-copy"><p class="label">Second Chance Innovations</p>
+<h2>EMG-Controlled Orthosis</h2>
+<p class="desc">I tested a prototype that uses muscle signals to assist arm movement during post-stroke rehabilitation.</p>
+<div class="actions"><button class="pill black" data-open="rebo"><svg class="icon"><use href="#play"/></svg>Watch test</button><button class="link" data-open="rebo" data-details>Case study <svg class="icon"><use href="#up"/></svg></button></div>
+</div>
+<div class="arm-film"><video id="bench" preload="none" poster="assets/rebo.jpg" src="assets/rebo.mp4" muted playsinline loop aria-label="Jimmy wearing EMG sensors during a bench test of the powered arm prototype"></video>
+<button class="circle" id="bench-toggle" aria-controls="bench" aria-label="Play prototype video"><svg class="icon"><use href="#play"/></svg></button></div>
+</article>
+</section>
+<section id="experience" class="below">
+<h2>Experience</h2>
+<div class="rows">
+<details open><summary><span>UIUC C-NICE Lab<small>Undergraduate Researcher</small></span><time>Jan 2026 – Present</time></summary><p>Under Professor Placid M. Ferreira, I’m developing a domain-specific retrieval-augmented generation (RAG) system for femtosecond laser micromachining in collaboration with Foxconn Interconnect Technology. I organized 2,912 records from ten papers, evaluated the offline retrieval pipeline and presented our results to Foxconn engineers.</p></details>
+<details><summary><span>Second Chance Innovations<small>Mechanical Engineering Intern</small></span><time>Jun – Aug 2026</time></summary><p>I designed and tested 3D-printed parts for a powered upper-limb orthosis. I refined the fit and range of motion while working with teammates to integrate muscle sensing and motorized assistance.</p></details>
+<details><summary><span>eFold<small>Mechanical Team Lead</small></span><time>Jan 2025 – Jan 2026</time></summary><p>I led a six-person mechanical team at a student startup. We used CAD and finite element analysis to reduce the board’s total weight by 25%. After my time on the project, the team went on to develop the <a href="https://zephyrboards.com/index.html" target="_blank" rel="noopener">Zephyr RX-1 ↗</a>.</p></details>
+<details><summary><span>ACM Research<small>Mechanical Design Engineer Intern</small></span><time>Jun – Aug 2025</time></summary><p>I assembled precision subsystems from drawings, modeled parts in SolidWorks and analyzed tolerance stacks. By supporting quality inspections and drawing review, I helped reduce subassembly rework time by 15%. I also studied wafer-cleaning and electrochemical plating workflows.</p></details>
+<details><summary><span>National Taiwan University of Science and Technology<small>Research Intern and Co-Author</small></span><time>Jun 2023 – Apr 2025</time></summary><p>I compared 3D printing methods and tested multi-material prints in tension and compression. I also co-authored a <a href="https://doi.org/10.1002/adrr.202500064" target="_blank" rel="noopener">review of multi-material additive manufacturing in soft robotics ↗</a> in <em>Advanced Robotics Research</em>.</p></details>
+</div></section>
+<section id="about" class="about below"><img src="assets/portrait.jpg" width="960" height="640" loading="lazy" alt="Jimmy Song"><div><h2>About me</h2><p>I’m Quan-Chen Song, and I go by Jimmy. I’m a mechanical engineering junior at the University of Illinois Urbana-Champaign, with minors in Technology &amp; Management and Computer Science.</p>
+<p>I like the part of a project where a model becomes something you can test. For Baja SAE, I built an ergonomics jig to check whether drivers of different sizes could reach the controls. With ASME, I modeled the base of a working six-axis 3D printing arm.</p>
+<p class="facts">Grainger College of Engineering · May 2028 · GPA 3.81/4.00</p>
+<a class="link" href="Quan-Chen_Song_Resume.pdf?v=20261215" download="Quan-Chen_Song_Resume.pdf">Download résumé <svg class="icon"><use href="#download"/></svg></a>
+<div class="secondary" id="skills"><details><summary>Engineering tools</summary><p>SolidWorks, Fusion 360, Abaqus, GD&amp;T, tolerance analysis, FDM printing, CNC machining and metrology.</p><p>Python, MATLAB, NumPy, pandas, LlamaIndex and ChromaDB.</p></details>
+<details><summary>More student projects</summary><p>For an ASME wheelchair project, I designed more than 30 CAD prototypes and refined printed parts using client feedback. At SMIC’s 3D Printing Club, I led workshops on slicing, print settings and troubleshooting.</p></details>
+<details><summary>Earlier research</summary><p>As first author on a project with the Harvard Association for U.S. Cross-Cultural Relations, I led a six-person team through four field visits and interviews. We analyzed more than 300 samples and estimated the potential annual CO₂ savings of our proposal.</p></details></div></div></section>
+<footer id="contact"><p>Get in touch</p><a href="mailto:jimmysong1600@gmail.com">jimmysong1600@gmail.com <svg class="icon"><use href="#up"/></svg></a>
+<div><span>© 2026 Quan-Chen Song</span><a href="https://www.linkedin.com/in/jimmy-qc-song" target="_blank" rel="noopener">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</main>
+<dialog aria-labelledby="project-title"><div class="sheet"><button class="circle close" aria-label="Close project"><svg class="icon"><use href="#plus"/></svg></button><div id="page"></div></div></dialog>
+<template id="fold"><p class="label">eFold · 2025–26</p><h2 id="project-title">A shorter board for the walk home.</h2><p class="lead">Mechanical team lead · CAD and finite element analysis</p>
+<video controls muted playsinline preload="metadata" src="assets/folding.mp4" aria-label="eFold CAD motion study"></video>
+<div class="chapters"><button data-time="0">Full deck</button><button data-time="8.5">Wheel detail</button><button data-time="17">Retract</button><button data-time="20">Fold</button></div>
+<div class="story"><h3>What made it hard?</h3><p>A long deck gives a rider room to stand. That same length makes the board awkward to carry indoors. Our concept used a sliding section and a central hinge so the deck could shorten before the two ends folded together.</p>
+<figure class="renders"><img id="board" width="2048" height="794" src="assets/board22.png" alt="eFold concept in riding and folded positions">
+<div class="gallery" aria-label="eFold concept renders"><button aria-label="Previous render" class="circle prev"><svg class="icon"><use href="#next"/></svg></button><span aria-live="polite" id="count">1 / 4</span><button class="circle next" aria-label="Next render"><svg class="icon"><use href="#next"/></svg></button></div></figure>
+<h3>My contribution</h3><p>I led a six-person mechanical team. We iterated on the structure in CAD and used finite element analysis to compare designs. The redesign reduced total system weight by 25% relative to our starting design.</p>
+<img src="assets/team.png" loading="lazy" alt="The eFold team with the board at a venture showcase">
+<p class="caption">Our team placed second among more than 50 ventures and received $500 in funding.</p>
+<h3>Where the project went</h3><p>My work on eFold ended in January 2026. The team went on to develop the Zephyr RX-1. The renders, animation and weight reduction on this page refer to our earlier eFold design.</p>
+<a class="link" href="https://zephyrboards.com/index.html" rel="noopener" target="_blank">See the Zephyr RX-1 <svg class="icon"><use href="#up"/></svg></a></div></template>
+<template id="trek"><p class="label">TerraTrek · ME 370</p><h2 id="project-title">Climbing stairs on two cranks.</h2><p class="lead">Team project · R3 mechanism simulation</p>
+<video src="assets/trek.mp4#t=61" controls playsinline muted preload="metadata" aria-label="TerraTrek motion study with on-screen explanations"></video>
+<div class="chapters"><button data-time="0">Overview</button><button data-time="7">Exploded view</button><button data-time="17">Gears</button><button data-time="29">Walking frame</button><button data-time="39">Dispenser</button><button data-time="52">Ramp test</button><button data-time="61">Stair climb</button></div>
+<div class="story"><h3>How the frame moves</h3><p>Our design uses two crankshafts turning in phase. Each pin follows a circle with a radius of 9.8 mm. Together they carry the outer walking frame through a 19.6 mm stroke while keeping it parallel to the chassis.</p>
+<h3>Sharing one motor</h3><p>The gear train reduces motor speed by a factor of 16.33 at the cranks. A rear pinion also turns the dispensing drum, linking its timing to the walking cycle.</p>
+<h3>One seed per step</h3><p>The animation highlights each seed in gold as it leaves the rear dispenser. I slowed the drops down so you can follow each one. The timing illustrates the design goal. Our stair simulation tracked the robot’s motion with seven M6 nuts as test payloads and did not model individual drops.</p>
+<h3>What the simulation showed</h3><p>In the R3 simulation, TerraTrek climbed eight steps, each 37 mm high and 80 mm deep. It reached the landing in 4 minutes and 6 seconds. The interactive model replays the climb at 10× speed.</p><p>In a separate test, the simulated robot advanced 39.1 mm up a 1:4 ramp in two cycles. That result depends on the model’s assumptions about friction and motor efficiency. The dispenser chapter shows how an M6 nut would travel through the drum.</p></div></template>
+<template id="rebo"><p class="label">Second Chance Innovations · Summer 2026</p><h2 id="project-title">From muscle signals to elbow motion.</h2>
+<p class="lead">Mechanical engineering intern · Prototyping and testing</p>
+<video controls playsinline muted preload="metadata" poster="assets/rebo.jpg" src="assets/rebo.mp4" aria-label="Bench test with muscle sensors, live signal display and close-up of the powered joint"></video>
+<div class="chapters"><button data-time="0">Bench test</button><button data-time="5">Sensor signals</button><button data-time="10.6">Powered joint</button></div>
+<div class="story"><h3>On the test bench</h3><p>In this test I’m wearing sensors on my arm while the prototype sits on the bench. Watch the orange joint as I bend and straighten my elbow. The display next to the arm shows the muscle signals we were measuring.</p>
+<h3>Designing around the elbow</h3><p>I designed and 3D-printed parts for a powered upper-limb orthosis. I tested how the parts fit, how easily they could be made and how much movement they allowed. I worked with the team to fit those parts around the motor and the electromyography (EMG) sensors.</p>
+<h3>Supporting movement after a stroke</h3><p>Second Chance Innovations is developing the Rebo to help people with limited muscle strength move their arms and hands at home. For people recovering from a stroke, the goal is to support everyday movements between rehabilitation sessions.</p>
+<a class="link" href="https://secchance.com/" target="_blank" rel="noopener">Explore the Rebo <svg class="icon"><use href="#up"/></svg></a></div></template>
+<template id="lab"><p class="label">UIUC C-NICE Lab · Foxconn</p><h2 id="project-title">Domain-specific RAG for femtosecond laser micromachining</h2><p class="lead">Concept demonstration · Simulated interface</p>
+<video controls playsinline muted preload="metadata" src="assets/retrieval.mp4" aria-label="C-NICE proposed research workflow"></video>
+<div class="chapters"><button data-time="0">Overview</button><button data-time="27">Sources</button><button data-time="41">Comparison</button><button data-time="55">Review</button></div>
+<div class="story"><h3>Keep the conditions with the result</h3><p>A reported machining depth is hard to interpret without the material, pulse settings and other test conditions. I structured 2,912 parameter and outcome records from ten research papers so each result could be traced to its source.</p>
+<h3>How the AI uses the research</h3><p>Retrieval-augmented generation (RAG) lets an AI model use relevant experiments as evidence when it answers a question. Under Professor Placid M. Ferreira, I built and evaluated the offline retrieval pipeline that matches laser parameters to published results. I presented the system to Foxconn engineers.</p>
+<h3>What the demo explores</h3><p>The video illustrates how a researcher could inspect a citation, correct an extracted record and approve it for reuse. The review interface is a concept. Recommended settings require experimental validation.</p></div></template>
+<script src="site.js"></script>
+</body></html>
