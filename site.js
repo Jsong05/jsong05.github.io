@@ -323,7 +323,7 @@ function labExample(params,play){
 }
 // Stable project URLs work on a static host. Keep older email links working too.
 const projects={
- rebo:['orthosis','second-chance','EMG-Controlled Orthosis'],
+ rebo:['orthosis','second-chance','Award-Winning EMG-Controlled Orthosis'],
  fold:['efold','efold','eFold'],
  trek:['terratrek','terratrek','TerraTrek'],
  lab:['cnice','cnice','C-NICE'],
