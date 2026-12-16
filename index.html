@@ -11,7 +11,8 @@
 <meta property="og:image:alt" content="CAD model of the eFold electric longboard">
 <title>Jimmy Song — Mechanical Engineering</title>
 <meta name="description" content="Quan-Chen (Jimmy) Song, mechanical engineering at the University of Illinois Urbana-Champaign. Selected work in mechanisms, robotics, assistive technology and laser manufacturing.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2034%22%20width%3D%2249%22%20height%3D%2233%22%20fill%3D%22%23171718%22%3E%3Cpath%20d%3D%22M11%202h19l-8%2020c-2.7%206.9-6.7%2010-14%2010H0l2.7-7H9c3.5%200%205.1-1.4%206.2-4.2L20%209H8.3Z%22%2F%3E%3Cpath%20d%3D%22M54%202H40c-6%200-10%202.7-11.8%207.5-1.7%204.7.3%207.2%204.6%209.4l5.7%202.9c2.2%201.1.9%203.2-1.6%203.2H24.6l-2.8%207H37c6.4%200%2010.1-2.5%2012-7.8%201.6-4.4-.7-7.3-5.1-9.5l-5.8-2.8C36.2%2011%2037.2%209%2040%209h11.3Z%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="site.css?v=c3b18a8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2034%22%20width%3D%2249%22%20height%3D%2233%22%20fill%3D%22%23171718%22%3E%3Cpath%20d%3D%22M11%202h19l-8%2020c-2.7%206.9-6.7%2010-14%2010H0l2.7-7H9c3.5%200%205.1-1.4%206.2-4.2L20%209H8.3Z%22%2F%3E%3Cpath%20d%3D%22M54%202H40c-6%200-10%202.7-11.8%207.5-1.7%204.7.3%207.2%204.6%209.4l5.7%202.9c2.2%201.1.9%203.2-1.6%203.2H24.6l-2.8%207H37c6.4%200%2010.1-2.5%2012-7.8%201.6-4.4-.7-7.3-5.1-9.5l-5.8-2.8C36.2%2011%2037.2%209%2040%209h11.3Z%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="site.css?v=d26731e8">
+<link rel="preload" as="image" href="assets/rebo.jpg?v=8cb63dc3" fetchpriority="high">
 </head>
 <body id="top">
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
@@ -34,38 +35,6 @@
 </section>
 <section id="work" aria-label="Selected work">
 <span id="projects" class="anchor" aria-hidden="true"></span>
-<article class="board" id="efold">
-<div class="boardcopy"><p class="label">Product design</p><h2>eFold</h2><p class="desc">A foldable electric longboard.<br>25% lighter after redesign.</p>
-<div class="actions">
-<button class="pill black" id="fold-toggle" aria-controls="hinge"><svg class="icon"><use href="#play"/></svg><span>Fold board</span></button>
-<button class="link" data-open="fold" aria-label="Explore more about eFold" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
-</div>
-</div>
-<div class="board-demo">
-<div class="boardart" title="Drag left or right to fold and unfold">
-<video src="assets/hinge.mp4" poster="assets/hinge.jpg" preload="auto" muted playsinline id="hinge" aria-label="eFold CAD animation from full length to folded"></video>
-</div>
-<div class="fold-controls"><button id="riding">Open</button><input type="range" id="fold-seek" min="0" max="1000" value="0" aria-label="Fold or unfold the board" aria-controls="hinge"><button id="carry">Folded</button></div>
-</div>
-</article>
-<div class="pair">
-<article class="tile robot" id="terratrek"><p class="label">TerraTrek · 10× simulation</p><h2>Rough-Terrain Seeder</h2><p class="desc">One motor powers the climb and dispenses one seed per step.</p>
-<div id="viewer" tabindex="0" role="group" aria-label="TerraTrek stair climb in 3D. Drag or use the arrow keys to rotate."><span id="loading">Loading assembly…</span></div>
-<div class="climb" hidden>
-<input type="range" id="climb-seek" min="0" step="any" value="0" aria-label="Scrub stair climb"><span id="stepcount">0 / 8 seeds</span>
-<button type="button" id="cut" aria-pressed="false" hidden>Cutaway</button>
-</div>
-<div class="actions">
-<button id="drive" class="pill white" disabled>Start climb</button>
-<button class="link" data-open="trek" aria-label="Explore more about TerraTrek" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
-</div></article>
-<article class="tile laser" id="cnice"><span id="research" class="anchor" aria-hidden="true"></span><p class="label">UIUC C-NICE Lab · Foxconn</p><h2>AI for Micromachining</h2><p class="desc">I built a domain-specific RAG system to retrieve laser parameters from 2,912 experimental records.</p>
-<canvas aria-hidden="true" id="beam"></canvas>
-<div class="actions">
-<button class="pill white" data-open="lab"><svg class="icon"><use href="#play"/></svg>Concept demo</button>
-<button class="link" data-open="lab" data-details aria-label="Explore more about C-NICE" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
-</div></article>
-</div>
 <article class="arm" id="second-chance">
 <div class="arm-copy"><p class="label">Second Chance Innovations</p>
 <h2>EMG-Controlled Orthosis</h2>
@@ -75,48 +44,136 @@
 <button class="link" data-open="rebo" data-details aria-label="Explore more about the EMG-Controlled Orthosis" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
 </div>
 </div>
-<div class="arm-film"><video id="bench" preload="none" poster="assets/rebo.jpg?v=8cb63dc3" src="assets/rebo.mp4?v=99987a81" muted playsinline loop aria-label="Jimmy wearing EMG sensors during a bench test of the powered arm prototype"></video>
+<div class="arm-film"><video id="bench" preload="metadata" poster="assets/rebo.jpg?v=8cb63dc3" src="assets/rebo.mp4?v=99987a81" muted playsinline loop aria-label="Jimmy wearing EMG sensors during a bench test of the powered arm prototype"></video>
 <button class="circle" id="bench-toggle" aria-controls="bench" aria-label="Play prototype video"><svg class="icon"><use href="#play"/></svg></button></div>
 </article>
+<article class="board" id="efold">
+<div class="boardcopy"><p class="label">Mechanical team lead</p><h2>eFold</h2>
+<div class="fold-caption">
+<p class="desc" id="board-intro">A foldable electric longboard.<br>Our redesign cut weight by 25%.</p>
+<p id="fold-note" class="desc" role="status" hidden><strong>Step on the kicktail.</strong><br>Gravity does the rest.</p>
+</div>
+<div class="actions">
+<button class="pill black" id="fold-toggle" aria-controls="board-demo fold-note"><svg class="icon"><use href="#play"/></svg><span>Fold board</span></button>
+<button class="link" data-open="fold" aria-label="Explore more about eFold" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
+</div>
+</div>
+<div class="board-demo" id="board-demo">
+<div class="boardart">
+<img id="rx1" alt="Zephyr RX-1, the later board developed by the team after my time at eFold" src="assets/zephyr-rx1.webp?v=6154428d" width="2048" height="1152">
+<video hidden data-src="assets/hinge.mp4" poster="assets/hinge.jpg" preload="none" muted playsinline id="hinge" aria-label="Original eFold CAD animation from full length to folded"></video>
+</div>
+<div class="board-legend"><span id="board-label" aria-live="polite">Zephyr RX-1 · The team’s later design</span><button id="show-rx1" hidden>Show RX-1</button></div>
+<div class="fold-controls" hidden><button id="riding">Open</button><input type="range" id="fold-seek" min="0" max="1000" value="0" aria-label="Fold or unfold the board" aria-controls="hinge"><button id="carry">Folded</button></div>
+</div>
+</article>
+<div class="pair">
+<article class="tile robot" id="terratrek">
+<div class="trek-head"><p class="label">TerraTrek · <span id="trek-stage">Prototype to CAD</span></p>
+<button type="button" id="cut" aria-pressed="false" hidden>Cutaway</button></div>
+<h2>Rough-Terrain Seeder</h2><p class="desc">One motor drives the walking frame and the seed dispenser.</p>
+<div id="viewer" tabindex="0" role="group" aria-label="TerraTrek climbing stairs, from prototype to CAD. Drag the model or use the arrow keys to rotate.">
+<video id="climb-film" src="assets/climb.mp4?v=c188d96d" poster="assets/climb.jpg?v=21cde36f" preload="none" muted playsinline aria-label="TerraTrek prototype climbing stairs for three seconds, then a CAD simulation continuing to the landing"></video>
+<span id="loading">Loading assembly…</span></div>
+<div class="climb" hidden>
+<input type="range" id="climb-seek" min="0" step="any" value="0" aria-label="Scrub stair climb"><span id="stepcount">0 seeds</span>
+<button class="link" id="full-cad" aria-controls="viewer" hidden>Full CAD</button>
+</div>
+<div class="actions">
+<button id="drive" class="pill white" disabled>Start climb</button>
+<button class="link" data-open="trek" aria-label="Explore more about TerraTrek" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
+</div></article>
+<article class="tile laser" id="cnice"><span id="research" class="anchor" aria-hidden="true"></span><p class="label">UIUC C-NICE Lab</p><h2>AI for Micromachining</h2><p class="desc">With <strong>Foxconn Interconnect Technology (FIT)</strong>, I’m building a domain-specific RAG system to find laser settings across 2,912 experimental records.</p>
+<figure class="copper" aria-label="Maximum crater depth in copper at the same total laser fluence">
+<figcaption>Crater depth in copper <a href="https://doi.org/10.1126/sciadv.adf6397" target="_blank" rel="noopener">Park et al. <svg class="icon"><use href="#up"/></svg></a></figcaption>
+<div class="samples">
+<button data-open="micrograph" aria-haspopup="dialog" aria-label="Enlarge single-pulse crater, 0.5 micrometers deep">
+<svg viewBox="8 972 331 240" aria-hidden="true"><image href="assets/park-copper-fig1.jpg?v=53e7a50a" width="1050" height="1215"/></svg>
+<span>1 pulse</span><strong>0.5 μm</strong></button>
+<button data-open="micrograph" aria-haspopup="dialog" aria-label="Enlarge 50-pulse crater, 2 micrometers deep">
+<svg viewBox="361 972 331 240" aria-hidden="true"><image href="assets/park-copper-fig1.jpg?v=53e7a50a" width="1050" height="1215"/></svg>
+<span>50 pulses</span><strong>2 μm</strong></button>
+<button data-open="micrograph" aria-haspopup="dialog" aria-label="Enlarge 200-pulse crater, 4.5 micrometers deep">
+<svg viewBox="714 972 331 240" aria-hidden="true"><image href="assets/park-copper-fig1.jpg?v=53e7a50a" width="1050" height="1215"/></svg>
+<span>200 pulses</span><strong>4.5 μm</strong></button>
+</div>
+</figure>
+<div class="actions">
+<button class="pill white" data-open="lab"><svg class="icon"><use href="#play"/></svg>Concept demo</button>
+<button class="link" data-open="lab" data-details aria-label="Explore more about C-NICE" aria-haspopup="dialog">Explore more <svg class="icon"><use href="#up"/></svg></button>
+</div></article>
+</div>
 </section>
 <section id="experience" class="below">
 <h2>Experience</h2>
 <div class="rows">
-<details open><summary><span>UIUC C-NICE Lab<small>Undergraduate Researcher</small></span><time>Jan 2026 – Present</time></summary><p>Under Professor Placid M. Ferreira, I’m developing a domain-specific retrieval-augmented generation (RAG) system for femtosecond laser micromachining in collaboration with Foxconn Interconnect Technology. I organized 2,912 records from ten papers, evaluated the offline retrieval pipeline and presented our results to Foxconn engineers.</p></details>
-<details><summary><span>Second Chance Innovations<small>Mechanical Engineering Intern</small></span><time>Jun – Aug 2026</time></summary><p>I designed and tested 3D-printed parts for a powered upper-limb orthosis. I refined the fit and range of motion while working with teammates to integrate muscle sensing and motorized assistance.</p></details>
+<details open><summary><span>UIUC C-NICE Lab<small>Undergraduate Researcher · Foxconn Interconnect Technology (FIT) collaboration</small></span><time>Jan 2026 – Present</time></summary><p>Under Professor Placid M. Ferreira, I work with FIT engineers to help researchers select settings for femtosecond laser micromachining. I organized 2,912 experimental records from ten papers and tested our retrieval system. At the 2026 C-NICE annual meeting, I presented it to FIT’s CEO, CFO, and senior engineers.</p></details>
+<details><summary><span>Second Chance Innovations<small>Mechanical Engineering Intern</small></span><time>Jun – Aug 2026</time></summary><p>I designed and tested 3D-printed parts for a powered upper-limb orthosis, refining the fit and range of motion as we integrated the motor and muscle sensors. I was part of the team when it secured $80,000 in funding.</p></details>
 <details><summary><span>eFold<small>Mechanical Team Lead</small></span><time>Jan 2025 – Jan 2026</time></summary><p>I led a six-person mechanical team at a student startup. We used CAD and finite element analysis to reduce the board’s total weight by 25%. After my time on the project, the team went on to develop the <a href="https://zephyrboards.com/index.html" target="_blank" rel="noopener">Zephyr RX-1 ↗</a>.</p></details>
 <details><summary><span>ACM Research<small>Mechanical Design Engineer Intern</small></span><time>Jun – Aug 2025</time></summary><p>I assembled precision subsystems from drawings, modeled parts in SolidWorks and analyzed tolerance stacks. By supporting quality inspections and drawing review, I helped reduce subassembly rework time by 15%. I also studied wafer-cleaning and electrochemical plating workflows.</p></details>
-<details><summary><span>National Taiwan University of Science and Technology<small>Research Intern and Co-Author</small></span><time>Jun 2023 – Apr 2025</time></summary><p>I compared 3D printing methods and tested multi-material prints in tension and compression. I also co-authored a <a href="https://doi.org/10.1002/adrr.202500064" target="_blank" rel="noopener">review of multi-material additive manufacturing in soft robotics ↗</a> in <em>Advanced Robotics Research</em>.</p></details>
+<details class="publication" id="ntust">
+<summary><span>National Taiwan University of Science and Technology<small>Research Intern and Co-Author</small></span><time>Jun 2023 – Apr 2025</time></summary>
+<p>I compared 3D printing methods and tested multi-material prints in tension and compression. I also co-authored a review of multi-material additive manufacturing in soft robotics for <em>Advanced Robotics Research</em>.</p>
+<a class="pill black" href="https://doi.org/10.1002/adrr.202500064" target="_blank" rel="noopener" aria-label="Read paper on multi-material additive manufacturing in soft robotics">Read paper <svg class="icon"><use href="#up"/></svg></a>
+</details>
+<details class="publication" id="earlier-research">
+<summary><span>Harvard Business Publishing Case Analysis<small>Co-Lead Author · Young Scholars Academic Journal</small></span><time>May 2024</time></summary>
+<p>The Harvard Undergraduate Association for US–China Relations published our analysis of <em>Automation at Haidilao</em>, a case from Harvard Business Publishing. I co-led a five-person team. After four field visits, we proposed using a weight sensor to adjust burner heat as diners add or remove food.</p>
+<a class="pill black" href="https://summer-storage.oss-cn-shanghai.aliyuncs.com/BPC2023/sbp/YSA%20BP%20Volume%202_Danna%20edited.pdf#page=27" target="_blank" rel="noopener" aria-label="Read paper on the Haidilao induction burner, PDF page 27">Read paper <svg class="icon"><use href="#up"/></svg></a>
+</details>
 </div></section>
 <section id="about" class="about below"><img src="assets/portrait.jpg" width="960" height="640" loading="lazy" alt="Jimmy Song"><div><h2>About me</h2><p>I’m Quan-Chen Song, and I go by Jimmy. I’m a mechanical engineering junior at the University of Illinois Urbana-Champaign, with minors in Technology &amp; Management and Computer Science.</p>
-<p>I like the part of a project where a model becomes something you can test. For Baja SAE, I built an ergonomics jig to check whether drivers of different sizes could reach the controls. With ASME, I modeled the base of a working six-axis 3D printing arm.</p>
+<p>I like turning ideas into things people can use. My favorite part is getting my hands on the first prototype, seeing what doesn’t work and learning whatever it takes to build the next one.</p>
+<p>For Baja SAE, that meant building a jig so drivers of different sizes could try the controls and tell us what was hard to reach.</p>
 <p class="facts">Grainger College of Engineering · May 2028 · GPA 3.81/4.00</p>
 <a class="link" href="Quan-Chen_Song_Resume.pdf?v=e5bdf0dd" download="Quan-Chen_Song_Resume.pdf">Download résumé <svg class="icon"><use href="#download"/></svg></a>
 <div class="secondary" id="skills"><details><summary>Engineering tools</summary><p>SolidWorks, Fusion 360, Abaqus, GD&amp;T, tolerance analysis, FDM printing, CNC machining and metrology.</p><p>Python, MATLAB, NumPy, pandas, LlamaIndex and ChromaDB.</p></details>
-<details><summary>More student projects</summary><p>For an ASME wheelchair project, I designed more than 30 CAD prototypes and refined printed parts using client feedback. At SMIC’s 3D Printing Club, I led workshops on slicing, print settings and troubleshooting.</p></details>
-<details><summary>Earlier research</summary><p>As first author on a project with the Harvard Association for U.S. Cross-Cultural Relations, I led a six-person team through four field visits and interviews. We analyzed more than 300 samples and estimated the potential annual CO₂ savings of our proposal.</p></details></div></div></section>
+<details><summary>ASME · Adaptive mountain bike</summary><p>Through ASME at Illinois, I worked on an adaptive mountain bike for riders who use wheelchairs. I created more than 30 CAD iterations and refined 3D-printed parts using rider feedback. The project grew into <a href="https://www.linkedin.com/company/koine-adaptive/" target="_blank" rel="noopener">Koine Adaptive ↗</a>.</p><p><a href="https://mechse.illinois.edu/news/86188" target="_blank" rel="noopener">Read the Illinois story ↗</a></p></details>
+<details><summary>More student projects</summary><p>With ASME, I modeled the base of a working six-axis 3D printing arm. At SMIC’s 3D Printing Club, I led workshops on slicing, print settings and troubleshooting.</p></details></div></div></section>
 <footer id="contact"><p>Get in touch</p><a href="mailto:jimmysong1600@gmail.com">jimmysong1600@gmail.com <svg class="icon"><use href="#up"/></svg></a>
 <div><span>© 2026 Quan-Chen Song</span><a href="https://www.linkedin.com/in/jimmy-qc-song" target="_blank" rel="noopener">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></footer>
 </main>
 <dialog aria-labelledby="project-title"><div class="sheet"><button class="circle close" aria-label="Close project"><svg class="icon"><use href="#plus"/></svg></button><div id="page"></div></div></dialog>
 <template id="fold"><p class="label">eFold · 2025–26</p><h2 id="project-title">A shorter board for the walk home.</h2><p class="lead">Mechanical team lead · CAD and finite element analysis</p>
-<video controls muted playsinline preload="metadata" src="assets/folding.mp4" aria-label="eFold CAD motion study"></video>
+<div class="film-picker" role="group" aria-label="Board design">
+<button data-film="rx" aria-pressed="true">Zephyr RX-1</button><button data-film="original" aria-pressed="false">Original eFold CAD</button>
+</div>
+<div data-reel="rx">
+<video controls muted playsinline preload="none" poster="assets/zephyr-fold.webp?v=182fb511" src="assets/zephyr-fold.mp4?v=6d559765" aria-label="Zephyr RX-1 lifting, shortening and folding"></video>
+<p class="film-note">The team’s later design, shown courtesy of Zephyr Boards.</p>
+</div>
+<div data-reel="original" hidden>
+<video controls muted playsinline preload="none" src="assets/folding.mp4" aria-label="eFold CAD motion study"></video>
 <div class="chapters"><button data-time="0">Full deck</button><button data-time="8.5">Wheel detail</button><button data-time="17">Retract</button><button data-time="20">Fold</button></div>
-<div class="story"><h3>What made it hard?</h3><p>A long deck gives a rider room to stand. That same length makes the board awkward to carry indoors. Our concept used a sliding section and a central hinge so the deck could shorten before the two ends folded together.</p>
+</div>
+<div class="story"><h3>What made it hard?</h3><p>A long deck gives a rider room to stand. That same length makes the board awkward to carry indoors. Step on the kicktail to lift the nose. As the deck tilts, gravity draws the sliding section inward and the two halves fold together at the center hinge.</p>
 <figure class="renders"><img id="board" width="2048" height="794" src="assets/board22.png" alt="eFold concept in riding and folded positions">
 <div class="gallery" aria-label="eFold concept renders"><button aria-label="Previous render" class="circle prev"><svg class="icon"><use href="#next"/></svg></button><span aria-live="polite" id="count">1 / 4</span><button class="circle next" aria-label="Next render"><svg class="icon"><use href="#next"/></svg></button></div></figure>
 <h3>My contribution</h3><p>I led a six-person mechanical team. We iterated on the structure in CAD and used finite element analysis to compare designs. The redesign reduced total system weight by 25% relative to our starting design.</p>
 <img src="assets/team.png" loading="lazy" alt="The eFold team with the board at a venture showcase">
 <p class="caption">Our team placed second among more than 50 ventures and received $500 in funding.</p>
-<h3>Where the project went</h3><p>My work on eFold ended in January 2026. The team went on to develop the Zephyr RX-1. The renders, animation and weight reduction on this page refer to our earlier eFold design.</p>
+<h3>Where the project went</h3><p>After I left eFold in January 2026, the team developed the Zephyr RX-1. The 25% weight reduction and the CAD study above are from our original eFold design.</p>
 <a class="link" href="https://zephyrboards.com/index.html" rel="noopener" target="_blank">See the Zephyr RX-1 <svg class="icon"><use href="#up"/></svg></a></div></template>
-<template id="trek"><p class="label">TerraTrek · ME 370</p><h2 id="project-title">Climbing stairs on two cranks.</h2><p class="lead">Team project · R3 mechanism simulation</p>
-<video src="assets/trek.mp4#t=61" controls playsinline muted preload="metadata" aria-label="TerraTrek motion study with on-screen explanations"></video>
+<template id="trek"><p class="label">TerraTrek · ME 370</p><h2 id="project-title">Climbing stairs on two cranks.</h2><p class="lead">Team 15 · University of Illinois Urbana-Champaign</p>
+<div class="film-picker trek-films" role="group" aria-label="TerraTrek footage">
+<button data-film="climb" aria-pressed="true">Test to CAD</button><button data-film="trial" aria-pressed="false">Full test</button><button data-film="model" aria-pressed="false">Simulation</button>
+</div>
+<div data-reel="climb">
+<video src="assets/climb.mp4?v=c188d96d" poster="assets/climb.jpg?v=21cde36f" controls playsinline muted preload="none" aria-label="TerraTrek climbing the stairs, from prototype footage to CAD simulation"></video>
+<p class="film-note">The first three seconds show the prototype at 8× speed. The CAD model continues the climb at 12× speed.</p>
+</div>
+<div data-reel="trial" hidden>
+<video src="assets/stair-test.mp4?v=d26b864c" poster="assets/stair-test.jpg?v=00f775b4" controls playsinline muted preload="none" aria-label="The built TerraTrek prototype climbing wooden stairs, followed by a side view of the walking frame"></video>
+<div class="chapters"><button data-time="0">Stair climb · 6×</button><button data-time="20">Side view · real time</button></div>
+</div>
+<div data-reel="model" hidden>
+<video src="assets/trek.mp4#t=61" controls playsinline muted preload="none" aria-label="TerraTrek motion study with on-screen explanations"></video>
 <div class="chapters"><button data-time="0">Overview</button><button data-time="7">Exploded view</button><button data-time="17">Gears</button><button data-time="29">Walking frame</button><button data-time="39">Dispenser</button><button data-time="52">Ramp test</button><button data-time="61">Stair climb</button></div>
+</div>
 <div class="story"><h3>How the frame moves</h3><p>Our design uses two crankshafts turning in phase. Each pin follows a circle with a radius of 9.8 mm. Together they carry the outer walking frame through a 19.6 mm stroke while keeping it parallel to the chassis.</p>
 <h3>Sharing one motor</h3><p>The gear train reduces motor speed by a factor of 16.33 at the cranks. A rear pinion also turns the dispensing drum, linking its timing to the walking cycle.</p>
-<h3>One seed per step</h3><p>The animation highlights each seed in gold as it leaves the rear dispenser. I slowed the drops down so you can follow each one. The timing illustrates the design goal. Our stair simulation tracked the robot’s motion with seven M6 nuts as test payloads and did not model individual drops.</p>
-<h3>What the simulation showed</h3><p>In the R3 simulation, TerraTrek climbed eight steps, each 37 mm high and 80 mm deep. It reached the landing in 4 minutes and 6 seconds. The interactive model replays the climb at 10× speed.</p><p>In a separate test, the simulated robot advanced 39.1 mm up a 1:4 ramp in two cycles. That result depends on the model’s assumptions about friction and motor efficiency. The dispenser chapter shows how an M6 nut would travel through the drum.</p></div></template>
+<h3>What happened in testing</h3><p>The prototype climbed the test stairs. The harder problem was feeding one seed at a time. Stacked seeds jammed in the dispenser, and switching to balls didn’t solve it. The gold drops in the interactive model illustrate our target of one seed per step.</p>
+<h3>What the simulation showed</h3><p>In the R3 simulation, TerraTrek climbed eight steps, each 37 mm high and 80 mm deep. It reached the landing in 4 minutes and 6 seconds. Choose Full CAD on the project card to see all eight simulated steps at 10× speed.</p><p>In a separate test, the simulated robot advanced 39.1 mm up a 1:4 ramp in two cycles. That result depends on the model’s assumptions about friction and motor efficiency. The dispenser chapter shows how an M6 nut would travel through the drum.</p></div></template>
 <template id="rebo"><p class="label">Second Chance Innovations · Summer 2026</p><h2 id="project-title">From muscle signals to elbow motion.</h2>
 <p class="lead">Mechanical engineering intern · Prototyping and testing</p>
 <video controls playsinline muted preload="metadata" poster="assets/rebo.jpg?v=8cb63dc3" src="assets/rebo.mp4?v=99987a81" aria-label="Live EMG signals, a close-up of the powered joint and a wide view of the bench test"></video>
@@ -124,12 +181,34 @@
 <div class="story"><h3>On the test bench</h3><p>In this test I’m wearing sensors on my arm while the prototype sits on the bench. Watch the orange joint as I bend and straighten my elbow. The display next to the arm shows the muscle signals we were measuring.</p>
 <h3>Designing around the elbow</h3><p>I designed and 3D-printed parts for a powered upper-limb orthosis. I tested how the parts fit, how easily they could be made and how much movement they allowed. I worked with the team to fit those parts around the motor and the electromyography (EMG) sensors.</p>
 <h3>Supporting movement after a stroke</h3><p>Second Chance Innovations is developing the Rebo to help people with limited muscle strength move their arms and hands at home. For people recovering from a stroke, the goal is to support everyday movements between rehabilitation sessions.</p>
+<h3>Team milestones</h3><p>I was part of the team when Second Chance Innovations secured $80,000 in funding. The startup also reached the finals of the <a href="https://landuyt.illinois.edu/news/82423" target="_blank" rel="noopener">2026 Cozad New Venture Challenge ↗</a> and placed second in Health Innovation.</p>
 <a class="link" href="https://secchance.com/" target="_blank" rel="noopener">Explore the Rebo <svg class="icon"><use href="#up"/></svg></a></div></template>
-<template id="lab"><p class="label">UIUC C-NICE Lab · Foxconn</p><h2 id="project-title">Domain-specific RAG for femtosecond laser micromachining</h2><p class="lead">Concept demonstration · Simulated interface</p>
+<template id="micrograph">
+<div class="micro-detail">
+<p class="label">C-NICE · Research example</p>
+<h2 id="project-title">Laser pulses on copper</h2>
+<p class="lead">Park and colleagues held the total laser fluence at 18.7 J/cm². Compare the deepest point of each crater as the pulse count changes.</p>
+<div class="micro-zoom" aria-live="polite"></div>
+<div class="chapters" role="group" aria-label="Compare pulse counts"></div>
+<p class="credit">The black bar represents 5 μm. Scanning electron micrographs from <a href="https://doi.org/10.1126/sciadv.adf6397" target="_blank" rel="noopener">Park et al., <em>Science Advances</em> (2023), Fig. 1B–D</a>. Cropped views, © 2023 the authors. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
+</div>
+</template>
+<template id="lab"><p class="label">UIUC C-NICE Lab · Foxconn Interconnect Technology (FIT)</p><h2 id="project-title">Domain-specific RAG for femtosecond laser micromachining</h2><p class="lead">Concept demonstration · Simulated interface</p>
 <video controls playsinline muted preload="metadata" src="assets/retrieval.mp4" aria-label="C-NICE proposed research workflow"></video>
 <div class="chapters"><button data-time="0">Overview</button><button data-time="27">Sources</button><button data-time="41">Comparison</button><button data-time="55">Review</button></div>
-<div class="story"><h3>Keep the conditions with the result</h3><p>A reported machining depth is hard to interpret without the material, pulse settings and other test conditions. I structured 2,912 parameter and outcome records from ten research papers so each result could be traced to its source.</p>
-<h3>How the AI uses the research</h3><p>Retrieval-augmented generation (RAG) lets an AI model use relevant experiments as evidence when it answers a question. Under Professor Placid M. Ferreira, I built and evaluated the offline retrieval pipeline that matches laser parameters to published results. I presented the system to Foxconn engineers.</p>
+<div class="story"><h3>Working with Foxconn Interconnect Technology</h3><p>Under Professor Placid M. Ferreira, I work with FIT engineers to organize machining data around the questions they need to answer. At the 2026 C-NICE annual meeting, I presented our RAG system to FIT’s CEO, CFO, and senior engineers.</p>
+<figure class="meeting-photo">
+  <div class="meeting-frame">
+    <img src="assets/cnice-annual-meeting-2026.webp?v=fff85674"
+         srcset="assets/cnice-annual-meeting-2026-small.webp?v=33a5139f 1280w, assets/cnice-annual-meeting-2026.webp?v=fff85674 2304w"
+         sizes="(max-width: 762px) 119vw, 909px"
+         width="2304" height="1728" decoding="async"
+         alt="Our group in the lab in front of the Illinois backdrop">
+  </div>
+  <figcaption class="caption">With Sidney Lu and the C-NICE team at the 2026 annual meeting.</figcaption>
+</figure>
+<h3>Keep the conditions with the result</h3><p>A reported machining depth is hard to interpret without the material, pulse settings and other test conditions. I structured 2,912 parameter and outcome records from ten research papers so each result could be traced to its source.</p>
+<h3>How the AI uses the research</h3><p>Retrieval-augmented generation (RAG) lets an AI model use relevant experiments as evidence when it answers a question. I built and tested an offline retrieval pipeline that matches laser parameters to published results.</p>
 <h3>What the demo explores</h3><p>The video illustrates how a researcher could inspect a citation, correct an extracted record and approve it for reuse. The review interface is a concept. Recommended settings require experimental validation.</p></div></template>
-<script src="site.js"></script>
+<script src="site.js?v=d19b7273"></script>
 </body></html>

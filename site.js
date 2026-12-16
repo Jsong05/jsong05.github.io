@@ -2,6 +2,7 @@ const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motio
 const renders=[[22,'Board shown open and folded'],[27,'Deck and underside views'],[34,'Three stages of the fold'],[32,'End views of the folded board']];
 const dlg=$('dialog'),page=$('#page');
 const hinge=$('#hinge'),track=$('#fold-seek'),foldButton=$('#fold-toggle'),art=$('.boardart');
+const rx1=$('#rx1'),boardLabel=$('#board-label'),showRx=$('#show-rx1'),foldControls=$('.fold-controls');
 let progress=0,dir=1,playing=false,drag,zoom=1,raf,seekFrame;
 // Each half contains the same CAD frames in opposite order. Direction
 // changes map to the matching frame, including during a partial fold.
@@ -49,12 +50,28 @@ function runBoard(direction){
  hinge.play().catch(error=>{if(error.name!=='AbortError')stopBoard()});
  raf=requestAnimationFrame(advance)
 }
-foldButton.onclick=()=>playing?stopBoard():runBoard(dir);
+function showStudy(study){
+ rx1.hidden=study;
+ $('#board-intro').classList.toggle('concealed',study);
+ $('#fold-note').hidden=!study;
+ hinge.hidden=showRx.hidden=foldControls.hidden=!study;
+ art.classList.toggle('study',study);
+ art.title=study?'Drag left or right to fold and unfold':'';
+ boardLabel.textContent=study?'Original eFold CAD':'Zephyr RX-1 · The team’s later design';
+ if(study&&!hinge.hasAttribute('src'))hinge.src=hinge.dataset.src;
+}
+foldButton.onclick=()=>{
+ if(hinge.hidden)showStudy(true);
+ playing?stopBoard():runBoard(dir);
+};
+showRx.onclick=()=>{
+ setBoard(0);showStudy(false);foldButton.focus({preventScroll:true});
+};
 $('#riding').onclick=()=>runBoard(-1);
 $('#carry').onclick=()=>runBoard(1);
 track.oninput=()=>setBoard(+track.value/1000);
 art.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0)return;
+ if(hinge.hidden||!e.isPrimary||e.button!==0)return;
  art.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,p:progress,wasPlaying:playing,moved:false};
 };
 art.onpointermove=e=>{
@@ -69,7 +86,7 @@ art.onpointerup=e=>{
 };
 art.onlostpointercapture=()=>drag=null;
 hinge.onloadedmetadata=()=>{if(!playing)hinge.currentTime=progress*last};
-hinge.onerror=()=>{foldButton.querySelector('span').textContent='Watch film';foldButton.onclick=()=>$('[data-open=fold]').click();$('.fold-controls').hidden=true};
+hinge.onerror=()=>{stopBoard();showStudy(false);foldButton.querySelector('span').textContent='Watch film';foldButton.onclick=()=>$('[data-open=fold]').click()};
 boardUI();
 function setupRenders(){
  let index=0;
@@ -100,13 +117,51 @@ bench.onplay=bench.onpause=updateArm;
 benchButton.onclick=()=>{autoArm=bench.paused;visibleArm=true;syncArm()};
 new IntersectionObserver(([e])=>{visibleArm=e.intersectionRatio>=.35;syncArm()},{threshold:[0,.35]}).observe(bench);
 document.addEventListener('visibilitychange',()=>{syncArm();if(document.hidden)stopBoard()});
+function setupFilms(){
+ const videos=[...page.querySelectorAll('video')];
+ const picks=[...page.querySelectorAll('[data-film]')];
+ for(const movie of videos){
+  const chapters=[...movie.parentElement.querySelectorAll('[data-time]')];
+  const update=()=>chapters.forEach((b,i)=>b.setAttribute('aria-pressed',movie.currentTime>=+b.dataset.time&&(!chapters[i+1]||movie.currentTime<+chapters[i+1].dataset.time)));
+  for(const b of chapters)b.onclick=()=>{movie.currentTime=+b.dataset.time;movie.play().catch(()=>{})};
+  movie.ontimeupdate=update;update();
+ }
+ for(const pick of picks)pick.onclick=()=>{
+  if(pick.getAttribute('aria-pressed')==='true')return;
+  for(const btn of picks)btn.setAttribute('aria-pressed',btn===pick);
+  for(const movie of videos){
+   const reel=movie.closest('[data-reel]');
+   reel.hidden=reel.dataset.reel!==pick.dataset.film;
+   if(reel.hidden)movie.pause();
+   else if(!reduced)movie.play().catch(()=>{});
+   else if(!movie.readyState)movie.preload='metadata';
+  }
+ };
+ return videos[0];
+}
+function compareCraters(selected){
+ const samples=[...document.querySelectorAll('.samples button')];
+ const picture=page.querySelector('.micro-zoom'), group=page.querySelector('.chapters');
+ function show(sample){
+  const caption=document.createElement('p');
+  caption.textContent=sample.querySelector('span').textContent+' · '+sample.querySelector('strong').textContent+' maximum depth';
+  picture.replaceChildren(sample.querySelector('svg').cloneNode(true),caption);
+  samples.forEach((item,i)=>group.children[i].setAttribute('aria-pressed',item===sample));
+ }
+ for(const sample of samples){
+  const button=document.createElement('button');
+  button.textContent=sample.querySelector('span').textContent;
+  button.onclick=()=>show(sample);
+  group.append(button)
+ }
+ show(selected)
+}
 document.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>{
  page.replaceChildren($('#'+btn.dataset.open).content.cloneNode(true));
  if(btn.dataset.open==='fold')setupRenders();
  dlg.showModal();dlg.scrollTop=0;stopBoard();syncArm();
- const movie=page.querySelector('video'),chaps=[...page.querySelectorAll('[data-time]')];
- for(const b of chaps)b.onclick=()=>{movie.currentTime=+b.dataset.time;movie.play().catch(()=>{})};
- movie.ontimeupdate=()=>chaps.forEach((b,i)=>b.setAttribute('aria-pressed',movie.currentTime>=+b.dataset.time&&(!chaps[i+1]||movie.currentTime<+chaps[i+1].dataset.time)));
+ if(btn.dataset.open==='micrograph'){compareCraters(btn);return}
+ const movie=setupFilms();
  if('details' in btn.dataset){
    const story=page.querySelector('.story');
    dlg.scrollTop=story.offsetTop-68;
@@ -116,41 +171,93 @@ document.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>{
 });
 $('.close').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-dlg.onclose=()=>{page.querySelector('video')?.pause();page.replaceChildren();syncArm()};
-const beam=$('#beam'),panel=$('.laser'),ctx=beam.getContext('2d');
-let tx=.53,ty=.59;
-function scan(){
- const ratio=Math.min(devicePixelRatio,2),w=beam.clientWidth,h=beam.clientHeight;
- if(!w)return;
- beam.width=Math.round(w*ratio);beam.height=Math.round(h*ratio);
- ctx.scale(ratio,ratio);const x=w*tx,y=h*ty;
- const glow=(x,y,r,c)=>{let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)};
- ctx.globalCompositeOperation='lighter';
- for(let i=0;i<54;i++){
- const a=(i-28)/27;
- ctx.beginPath();
- for(let j=-1;j<=102;j++){
- const u=j*w/100,dx=(u-x)/w;
- const v=y+h*(a*.145+.09*Math.sin(4.3*dx+a*.48)-.066*Math.cos(6*dx-a*1.3)+.064)-h*.052*Math.exp(-dx*dx*62)*Math.cos(a*2);
- ctx.lineTo(u,v);
+dlg.onclose=()=>{page.querySelectorAll('video').forEach(v=>v.pause());page.replaceChildren();syncArm()};
+// A single silent film is the clock for the prototype and CAD sequence.
+// The live 3D canvas covers its CAD portion on devices with WebGL.
+function setupClimb(model){
+ const view=$('#viewer'), film=$('#climb-film'), drive=$('#drive'), all=$('#full-cad');
+ const slider=$('#climb-seek'), count=$('#stepcount'), cut=$('#cut'), stage=$('#trek-stage');
+ const end=16, transition=3, fade=.4, cadSpeed=12;
+ const original=view.getAttribute('aria-label');
+ let full=false, moving=!reduced, shown=false, physical, raf, previous=0, position=0;
+ let lastModelTime=-1,seeds=0;
+ const limit=()=>full?model.finish/10:end;
+ const clock=seconds=>'0:'+String(Math.floor(seconds)).padStart(2,'0');
+ function present(t){
+  position=Math.max(0,Math.min(limit(),t));
+  const real=!full&&position<transition;
+  if(physical!==real){
+   physical=real;
+   view.classList.toggle('in-test',real||!model);
+   view.setAttribute('aria-label',real?'TerraTrek prototype climbing the wooden stairs':full?'Full CAD climb. Drag or use the arrow keys to rotate.':model?original:'TerraTrek CAD simulation climbing the stairs');
+   stage.textContent=real?'Prototype · 8×':full?'CAD · 10×':model?'CAD · '+cadSpeed+'×':'CAD replay';
+   cut.hidden=real||!model;
+   count.classList.toggle('elapsed',real||!model);
+  }
+  if(model){
+   const blend=full?1:Math.max(0,Math.min(1,(position-transition)/fade));
+   model.canvas.style.opacity=blend*blend*(3-2*blend);
+   // Match the recorded climb and reach the landing on the last frame.
+   const at=full?position*10:model.finish-(end-position)*cadSpeed;
+   if(!real&&at!==lastModelTime){seeds=model.render(at,full);lastModelTime=at}
+  }
+  const caption=real||!model?clock(position)+' / '+clock(end):full?seeds+' / 8 seeds':seeds+(seeds===1?' seed':' seeds');
+  if(count.textContent!==caption)count.textContent=caption;
+  slider.value=position;
+  slider.setAttribute('aria-valuetext',(real?'Prototype':'CAD')+', '+Math.round(position)+' seconds, '+caption);
  }
- ctx.lineWidth=.68;ctx.strokeStyle='rgba('+(a>0?'56,99,228':'89,151,255')+','+(.33*(1-a*a)+.025)+')';ctx.stroke()
+ function tick(ms){
+  if(full)present(position+Math.min(.09,(ms-previous)/1000));
+  else present(film.currentTime);
+  previous=ms;
+  if(position>=limit()){moving=false;sync();return}
+  raf=requestAnimationFrame(tick);
  }
- const py=y-.054*h;glow(x,py,w*.24,'#1a4097');glow(x,py,w*.09,'#317fff');glow(x,py,w*.045,'#5cd7ff');
- for(let [n,alpha] of [[34,.08],[13,.18],[4,.55],[1.3,1]]){
- let g=ctx.createLinearGradient(x-60,0,x,py);g.addColorStop(0,'transparent');g.addColorStop(.38,'rgba(62,92,249,0.06)');g.addColorStop(1,'rgba(139,213,255,'+alpha+')');ctx.beginPath();ctx.moveTo(x-w*.2,-12);ctx.lineTo(x,py);ctx.strokeStyle=g;ctx.lineWidth=n;ctx.stroke()
+ function sync(){
+  cancelAnimationFrame(raf);
+  const running=moving&&shown&&!document.hidden&&!dlg.open;
+  if(running&&!full){
+   film.play().catch(err=>{if(err.name!=='AbortError'&&!full){moving=false;sync()}});
+  }else film.pause();
+  if(running){previous=performance.now();raf=requestAnimationFrame(tick)}
+  drive.textContent=moving?'Pause climb':position>=limit()?'Replay climb':position>0?'Resume climb':'Start climb';
  }
- ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(x,py,5,2,-.1,0,Math.PI*2);ctx.fill();
- for(let i=1;i<65;i++){ctx.fillStyle='rgba(110,190,255,'+(.4+.35*Math.sin(i))+')';ctx.fillRect(x+Math.sin(35*i)*i*.75,py-Math.abs(Math.sin(i*2))*i,1.2,1.2)}
+ function seek(t){
+  if(!full)film.currentTime=t;
+  present(t);
+ }
+ function selectMode(onlyCAD){
+  full=onlyCAD;physical=undefined;lastModelTime=-1;
+  all.textContent=full?'Video + CAD':'Full CAD';
+  slider.max=limit();
+  model?.reset();
+  seek(0);sync();
+ }
+ drive.onclick=()=>{
+  if(position>=limit()){model?.reset();seek(0)}
+  moving=!moving;sync()
+ };
+ slider.oninput=()=>{moving=false;seek(+slider.value);sync()};
+ all.onclick=()=>{moving=true;selectMode(!full)};
+ film.onended=()=>{if(!full){present(end);moving=false;sync()}};
+ film.onerror=()=>{
+  if(model){moving=false;selectMode(true);all.hidden=true}
+  else {drive.textContent='Watch test';drive.onclick=()=>$('[data-open=trek]').click()}
+ };
+ $('#loading')?.remove();
+ all.hidden=!model;drive.disabled=false;$('.climb').hidden=false;
+ selectMode(false);
+ new IntersectionObserver(([e])=>{shown=e.intersectionRatio>=.45;sync()},{threshold:[0,.45]}).observe(view);
+ new MutationObserver(sync).observe(dlg,{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',sync);
 }
-new ResizeObserver(scan).observe(beam);
-if(!reduced){panel.onpointermove=e=>{let b=panel.getBoundingClientRect();tx=.27+.5*(e.clientX-b.left)/b.width;ty=.52+.14*(e.clientY-b.top)/b.height;requestAnimationFrame(scan)};panel.onpointerleave=()=>{tx=.53;ty=.59;scan()}}
-let loaded=false;
 function fallback(){
- const v=document.createElement('video');v.src='assets/trek.mp4#t=61';v.playsInline=true;v.muted=true;v.controls=true;
- $('.climb').hidden=true;$('#cut').hidden=true;
- $('#viewer').setAttribute('aria-label','TerraTrek stair climb video');$('#viewer').replaceChildren(v);$('#drive').disabled=false;$('#drive').textContent='Watch climb';$('#drive').onclick=()=>$('[data-open=trek]').click();
+ $('#viewer canvas')?.remove();
+ setupClimb(null);
 }
-new IntersectionObserver(([e],obs)=>{if(!e.isIntersecting||loaded)return;loaded=true;obs.disconnect();
- let js=document.createElement('script');js.src='assets/assembly.js';js.onerror=fallback;document.body.append(js)
+new IntersectionObserver(([e],obs)=>{
+ if(!e.isIntersecting)return;
+ obs.disconnect();
+ $('#climb-film').preload='auto';
+ const js=document.createElement('script');js.src='assets/assembly.js?v=2a25d5e3';js.onerror=fallback;document.body.append(js);
 },{rootMargin:'400px'}).observe($('#viewer'));
