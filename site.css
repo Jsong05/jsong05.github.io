@@ -590,3 +590,5 @@ dialog:has(.micro-detail) .identity span{display:none}
  .stack .fit-result,.minimum span{font-size:13px}
  .manufacturing{padding:20px 14px}
 }
+
+#cnice h2{font-size:min(9.35cqi,46px)}
