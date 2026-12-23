@@ -167,6 +167,53 @@ function bringModel(id,params){
   releaseModel=()=>{};
  };
 }
+function inspectTrek(){
+ const panel=page.querySelector('.cad-inspector'),host=panel.querySelector('.cad-host');
+ const wait=host.firstElementChild,caption=page.querySelector('.cad-note');
+ const buttons=[...panel.querySelectorAll('[data-inspect]')], [spread,turn]=panel.querySelectorAll('input');
+ const reset=panel.querySelector('.cad-reset');
+ let live=true,close;
+ const controls=[...buttons,spread,turn,reset];
+ controls.forEach(c=>c.disabled=true);
+ releaseModel=()=>{live=false;close?.();releaseModel=()=>{}};
+ window.prepareTrek().then(model=>{
+  if(!live)return;
+  if(!model){
+   panel.hidden=true;caption.textContent='The interactive model could not load. The stair test is available above.';
+   page.querySelector('[data-film=trial]').click();return;
+  }
+  const viewer=$('#viewer'),marker=document.createComment('home viewer'),restore=window.rememberTrek();
+  const lost=()=>{if(live)page.querySelector('[data-film=trial]').click()};
+  model.canvas.addEventListener('webglcontextlost',lost);
+  window.pauseTrekForInspection();viewer.before(marker);host.append(viewer);wait.hidden=true;
+  const label=viewer.getAttribute('aria-label');
+  viewer.setAttribute('aria-label','TerraTrek R3 CAD assembly. Drag or use arrow keys to rotate.');
+  viewer.classList.remove('in-test');model.canvas.style.opacity=1;
+  controls.forEach(c=>c.disabled=false);
+  let mode='all';
+  function draw(){
+   spread.closest('label').hidden=mode!=='all';
+   spread.nextElementSibling.textContent=spread.value+'%';
+   turn.nextElementSibling.textContent=turn.value+'°';
+   model.inspectPart(mode,+spread.value/100,+turn.value);
+  }
+  function select(b){
+   mode=b.dataset.inspect;
+   buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));
+   caption.textContent={
+    all:'Drag to rotate the R3 assembly. Slide the plates apart to see the drive on one side and the orange hopper on the other.',
+    gear:'With the outer plate removed, turn the crank to see the two blue gears move in sync. The offset pins lift the frame 19.6 mm.',
+    feed:'The 13-tooth pinion drives the orange 41-tooth drum gear. One turn of the crank rotates the drum 114°. Drag to see the pocket behind the gear.'
+   }[mode];
+   draw();
+  }
+  buttons.forEach(b=>b.onclick=()=>select(b));
+  reset.onclick=()=>{spread.value=0;turn.value=0;model.reset();select(buttons[0])};
+  spread.oninput=turn.oninput=draw;
+  select(buttons[0]);
+  close=()=>{model.canvas.removeEventListener('webglcontextlost',lost);marker.replaceWith(viewer);viewer.setAttribute('aria-label',label);restore()};
+ });
+}
 function setupFilms(id,params,play){
  const videos=[...page.querySelectorAll('video')], picks=[...page.querySelectorAll('[data-film]')];
  const reels=[...page.querySelectorAll('[data-reel]')];
@@ -193,13 +240,14 @@ function setupFilms(id,params,play){
    selectOne(picks,picks.indexOf(pick));
    reels.forEach(r=>r.hidden=r.dataset.reel!==demo);
    if(userAction)updateQuery({demo:pick===picks[0]?null:demo,at:null,cut:null,render:null});
+   if(demo==='assembly'){inspectTrek();return}
    if(demo==='interactive'){bringModel(id,userAction?null:params);return}
   }
   const movie=videos.find(v=>!v.closest('[hidden]'));
   if(!movie)return;
   const chapter=!userAction&&[...movie.parentElement.querySelectorAll('[data-time]')].find(b=>b.dataset.time===params.get('at'));
   if(chapter)seek(movie,+chapter.dataset.time);
-  else if(demo==='model')seek(movie,61);
+
   else if(userAction)seek(movie,0);
   else movie.preload='metadata';
   if((userAction||play)&&!reduced)start(movie);
@@ -288,38 +336,31 @@ function jointPins(params){
 function labExample(params,play){
  // Park et al. (2023), Fig. 1B-D and Table S2. All three trials used copper at 18.7 J/cm².
  const records=[{pulses:1,depth:0.5,volume:57.5},{pulses:50,depth:2,volume:172.1},{pulses:200,depth:4.5,volume:582.6}];
- const plot=$('.depth-plot'), tabs=page.querySelectorAll('.lab-tabs button'), movie=$('.lab-movie video');
- const single=records[0], deepest=records.reduce((a,b)=>a.depth>b.depth?a:b), fifty=records.find(r=>r.pulses===50);
- const answers=[
-  [deepest.depth+' μm maximum depth','The '+deepest.pulses+'-pulse burst cut the deepest crater of the three at the same total fluence.',[deepest]],
-  [fifty.volume+' μm³ of copper','The '+fifty.pulses+'-pulse burst reached a maximum depth of '+fifty.depth+' μm. One pulse removed '+single.volume+' μm³.',[single,fifty]],
-  [deepest.depth/single.depth+'× as deep as one pulse','Depth rose from '+single.depth+' to '+deepest.depth+' μm while the total energy per unit area stayed constant.',[single,deepest]]
- ];
+ const panels=page.querySelector('.paper-panels');
  const buttons=page.querySelectorAll('.queries button');
+ const answers=[
+  ['200 pulses cut the deepest crater.', 'At the same total fluence, maximum depth increased from 0.5 μm with one pulse to 2 μm with 50 pulses and 4.5 μm with 200.'],
+  ['50 pulses removed about three times as much copper as one pulse.', 'The study reports 172.1 μm³ for 50 pulses and 57.5 μm³ for one. The color maps above show depth across the crater. Each map has its own scale.'],
+  ['The 200-pulse crater was nine times as deep.', 'I compared the maximum depths in panels B and D because the material and total fluence were the same. The difference was 4 μm.']
+ ];
  function choose(i){
   selectOne(buttons,i);
-  const [headline,explanation,matching]=answers[i];
-  $('.result strong').textContent=headline;
-  $('.result p').textContent=explanation;
-  const metric=i===1?'volume':'depth', units=i===1?'μm³':'μm';
-  plot.setAttribute('aria-label',i===1?'Volume removed':'Maximum crater depth');
-  plot.replaceChildren(...records.map(r=>{
-   const row=document.createElement('div'), bar=document.createElement('i'), val=document.createElement('span');
-   row.textContent=r.pulses+(r.pulses===1?' pulse':' pulses');
-   row.classList.toggle('selected',matching.includes(r));
-   bar.style.width=(100*r[metric]/deepest[metric])+'%';
-   val.textContent=r[metric]+' '+units;
-   row.append(bar,val);return row;
-  }));
+  panels.replaceChildren();
+  records.forEach((r,j)=>{
+   if(i===2&&j===1)return;
+   const cell=document.createElement('figure');
+   const label=r.pulses+(j?' pulses':' pulse');
+   const value=i===1?r.volume+' μm³':r.depth+' μm';
+   cell.innerHTML=`<svg role="img" aria-label="Park et al. Figure 1${'BCD'[j]}, crater profile and depth map for ${label}" viewBox="${[0,350,704][j]} 591 346 370"><image width="1050" height="1215" href="${document.querySelector('.samples image').getAttribute('href')}"/></svg><figcaption>${label}<strong>${value}</strong></figcaption>`;
+   panels.append(cell);
+  });
+  page.querySelector('.result strong').textContent=answers[i][0];
+  page.querySelector('.result p').textContent=answers[i][1];
  }
  let q=[1,2,3].includes(+params.get('question'))?+params.get('question')-1:0;
  buttons.forEach((btn,i)=>btn.onclick=()=>{q=i;choose(i);updateQuery({question:i+1})});choose(q);
- function mode(i,userAction){
-  selectOne(tabs,i);$('.lookup').hidden=!!i;$('.lab-movie').hidden=!i;
-  if(userAction)updateQuery({demo:i?'video':null,question:i?null:q+1,at:null});
-  if(!i)movie.pause();else if((userAction||play)&&!reduced)movie.play().catch(()=>{});
- }
- tabs.forEach((btn,i)=>btn.onclick=()=>mode(i,true));mode(params.get('demo')==='video'?1:0,false);
+ if(params.get('demo')==='video')updateQuery({demo:null,at:null});
+ if(play)requestAnimationFrame(()=>page.querySelector('.lookup')?.scrollIntoView({block:'start',behavior:'instant'}));
 }
 // Stable project URLs work on a static host. Keep older email links working too.
 const projects={
@@ -345,7 +386,9 @@ function updateQuery(changes){
  history.replaceState(history.state,'',url);
 }
 let activeProject='',copyTimer;
+let detachGate;
 function resetContent(){
+ detachGate?.();detachGate=null;
  releaseModel();
  page.querySelectorAll('video').forEach(v=>v.pause());
  page.replaceChildren();
@@ -372,7 +415,14 @@ function showProject(id,trigger){
   compareCraters([...document.querySelectorAll('.samples button')].find(b=>b.dataset.pulse===params.get('pulse'))||$('.samples button'));
  }else{
   if(id==='lab')labExample(params,play);
-  setupFilms(id,params,play);
+  else setupFilms(id,params,play);
+  if(id==='trek'){
+   const box=page.querySelector('.gate-detail');
+   window.prepareTrek().then(async model=>{
+    if(!box.isConnected||!model)return;
+    try{const dispose=await model.showGate(box);if(box.isConnected)detachGate=dispose;else dispose?.()}catch(e){box.hidden=true;console.warn(e)}
+   });
+  }
  }
  const next=id==='micrograph'?'lab':sequence[(sequence.indexOf(id)+1)%sequence.length];
  $('.next-case span').textContent='Next · '+projects[next][2];
@@ -395,7 +445,7 @@ function dismiss(){
 function openProject(id,trigger,replace=false){
  const url=new URL('/projects/'+projects[id][0]+'/',location.href);
  if(id==='micrograph'){url.searchParams.set('view','copper');url.searchParams.set('pulse',trigger.dataset.pulse)}
- if(id==='lab'&&trigger&&!trigger.hasAttribute('data-details'))url.searchParams.set('demo','video');
+ if(id==='lab'&&trigger&&!trigger.hasAttribute('data-details'))url.searchParams.set('question','1');
  if(replace)history.replaceState(history.state,'',url);else history.pushState({caseOpened:true},'',url);
  showProject(id,trigger);
 }
@@ -433,7 +483,7 @@ addEventListener('popstate',()=>{
  let lastModelTime=-1, seeds=0, pendingIdle=false, near=false;
  const limit=()=>full?model.finish/10:end;
  const clock=seconds=>'0:'+String(Math.floor(seconds)).padStart(2,'0');
- const active=()=>!document.hidden&&(!dlg.open||dlg.contains(view));
+ const active=()=>!view.closest('.cad-host')&&!document.hidden&&(!dlg.open||dlg.contains(view));
  const visible=()=>shown&&active();
  function present(t){
   position=Math.max(0,Math.min(limit(),t));
@@ -522,7 +572,7 @@ addEventListener('popstate',()=>{
   if(!requested&&!failed){
    requested=true;
    const js=document.createElement('script');
-   js.src='/assets/assembly.js?v=2a25d5e3';
+   js.src='/assets/assembly.js?v=ffee6182';
    js.async=true;js.fetchPriority=pendingFull?'high':'low';
    js.onerror=window.fallback;
    document.body.append(js);
@@ -543,6 +593,8 @@ addEventListener('popstate',()=>{
  });
  // A case study may be opened halfway through the homepage film.
  // Return to that pose when the interactive viewer is returned to the grid.
+ window.pauseTrekForInspection=()=>{moving=false;sync()};
+ window.prepareTrek=async()=>await loadModel()?model:null;
  window.rememberTrek=()=>{
   const saved={full,position,moving,cutaway:cut.getAttribute('aria-pressed')==='true'};
   return ()=>{
